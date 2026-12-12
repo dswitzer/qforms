@@ -9,7 +9,6 @@ and historical release archives.
 - [Documentation](https://dswitzer.github.io/qforms/docs/index.htm)
 - [FAQ](https://dswitzer.github.io/qforms/docs/faq.htm)
 - [Examples](https://dswitzer.github.io/qforms/docs/examples/index.htm)
-- [GitHub Pages home](https://dswitzer.github.io/qforms/)
 - [Archived releases](https://github.com/dswitzer/qforms/releases)
 
 ## Branches
