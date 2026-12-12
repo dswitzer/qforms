@@ -1,0 +1,12 @@
+These are features that have been either requested, or something I'd
+like to add in the future:
+
+[-] Add an argument to the setValue() method to allow a function to be
+    triggered or one of the event handlers.
+
+
+[-] Allow multiple fields name of all field types
+[-] Find a better way to do the autodetection and loading of the 
+    different versions of the libraries.
+[-] Do more testing of the frames capabilities.
+

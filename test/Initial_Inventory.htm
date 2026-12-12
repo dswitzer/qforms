@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"> 
+
+<html>
+<head>
+<title>Initial Inventory</title>
+
+	<!--// load the qForm JavaScript API //-->
+	<SCRIPT SRC="../lib/qforms.js"></SCRIPT>
+	<SCRIPT LANGUAGE="JavaScript">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("../lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	//-->
+	</SCRIPT>
+</head>
+<body bgcolor= "#330099">
+<!--- 	<script language="javascript1.2" type="text/javascript" SRC="validator.js"></script> --->
+<br>
+<p align="center"><b><font color="#ffff99">SEARCH THE INITIAL INVENTORY FORMS</font></b></p>
+<form action="" method="post" name="qryInitInventory" id="qryInitInventory"><center><big>Enter Uniform Case Number:</big></center>
+<table align="center" border="1" cellpadding="5" cellspacing="0" width="650" bgcolor="ffff99" summary="Initial Inventory">
+
+			 <tr>
+		 		 <td>County:&nbsp;&nbsp;&nbsp;<INPUT  maxLength=2 name="UCN_CNTY_DESIG" size=2></td></tr>
+							 <tr><td colspan="10">
+					 		 Year:&nbsp;&nbsp;&nbsp;<INPUT maxLength=4 name="UCN_YEAR_DESIG" size=4>
+							 </td></tr>
+							 <tr><td colspan="10">
+        			 Court Type:&nbsp;&nbsp;&nbsp;<INPUT maxLength=2 name="UCN_COURT_TYPE" size=2>
+							  </td></tr>
+								<tr><td colspan="10">
+        			 Sequence:&nbsp;&nbsp;&nbsp;<INPUT maxLength=6 name="UCN_SEQ_NUM" size=6>
+							  </td></tr>
+								<tr><td colspan="10">
+        			 UCN Party ID:&nbsp;&nbsp;&nbsp;<INPUT maxLength=4 name="UCN_PARTY_ID" size=4>
+							  </td></tr>
+								<tr><td colspan="10">
+					 		 UCN Brance Location:&nbsp;&nbsp;&nbsp;<INPUT maxLength=2 name="UCN_BRANCH_LOC" size=2>
+					     </td></tr>
+				<tr>
+					 	<td colspan="9">Guardianship Inception Date:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+						&nbsp;&nbsp;&nbsp;  
+        				<select name="MONTH3">
+          							<option value="" selected>Month</option>
+          							<option value="01">01</option>
+          							<option value="02">02</option>
+          							<option value="03">03</option>
+          							<option value="04">04</option>
+          							<option value="05">05</option>
+          							<option value="06">06</option>
+          							<option value="07">07</option>
+          							<option value="08">08</option>
+          							<option value="09">09</option>
+          							<option value="10">10</option>
+          							<option value="11">11</option>
+          							<option value="12">12</option>
+        					</select>
+        					<select name="DAY3">
+          							<option value="" selected>Day</option>
+          							<option value="01">01</option>
+          							<option value="02">02</option>
+          							<option value="03">03</option>
+          							<option value="04">04</option>
+          							<option value="05">05</option>
+          							<option value="06">06</option>
+          							<option value="07">07</option>
+          							<option value="08">08</option>
+          							<option value="09">09</option>
+          							<option value="10">10</option>
+          							<option value="11">11</option>
+          							<option value="12">12</option>
+          							<option value="13">13</option>
+          							<option value="14">14</option>
+          							<option value="15">15</option>
+          							<option value="16">16</option>
+          							<option value="17">17</option>
+          							<option value="18">18</option>
+          							<option value="19">19</option>
+          							<option value="20">20</option>
+          							<option value="21">21</option>
+          							<option value="22">22</option>
+          							<option value="23">23</option>
+          							<option value="24">24</option>
+          							<option value="25">25</option>
+          							<option value="26">26</option>
+          							<option value="27">27</option>
+          							<option value="28">28</option>
+          							<option value="29">29</option>
+          							<option value="30">30</option>
+          							<option value="31">31</option>
+        					</select>
+        					<select name="YEAR3">
+          							<option value="" selected>Year</option>
+          							<option value="1999">1999</option>
+          							<option value="2000">2000</option>
+          							<option value="2001">2001</option>
+          							<option value="2002">2002</option>
+          							<option value="2003">2003</option>
+          							<option value="2004">2004</option>
+          							<option value="2005">2005</option>
+        					</select>						
+						</td></tr>
+</table>
+<br>
+<div align="center">
+<input type = "reset" value= "Reset">
+<input type=submit value="Submit">
+<input type=button value="Validate" onClick="objForm.validate();">
+<input onclick="self.open('help.htm')" name="Help" type="button" value="Help">
+</div>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--//
+// initialize the qForm object
+objForm = new qForm("qryInitInventory");
+
+// make these fields are numeric
+objForm.UCN_CNTY_DESIG.validateNumeric();
+objForm.UCN_YEAR_DESIG.validateNumeric();
+objForm.UCN_SEQ_NUM.validateNumeric();
+objForm.UCN_PARTY_ID.validateNumeric();
+objForm.UCN_BRANCH_LOC.validateNumeric();
+
+// make these fields are alpha
+objForm.UCN_COURT_TYPE.validateAlphaNumeric();
+
+//-->
+</SCRIPT>
+
+</body>
+</html>

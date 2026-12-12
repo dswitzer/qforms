@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Test Bed</title>
+	<style>
+	<!--
+		p,td,th,div,blockquote { font-family: Arial, Helvetica, sans-serif; font-size: 10pt}
+		h3 { font-family: Arial, Helvetica, sans-serif; background-color: #FFFFFF; border-bottom: thin solid #a3a3a3; color: #000000; font-size: 12pt; text-align: left;}
+		input,option,textarea { font-family: Arial, Helvetica, sans-serif; font-size: 8pt;}
+	-->
+	</style>
+
+<!--// load the qForm JavaScript API //-->
+<script src="../lib/qforms.js"></script>
+
+<script language="JavaScript">
+<!--//
+// set the path to the qForms directory
+qFormAPI.setLibraryPath("../lib/");
+// this loads all the default libraries
+qFormAPI.include("*");
+
+function listItemExists(sList, sValue){
+	return ((","+sList+",").indexOf(","+sValue+",") > -1);
+}
+
+function init(){
+	oForm = new qForm("frmExample");
+	oForm.requiredField.createDependencyTo(
+		"PremiumServices",
+		"listItemExists(this.getValue(), 'o1');"
+	);
+}
+//-->
+</script>
+</head>
+
+
+<body bgcolor="#ffffff" onload="init();">
+
+<form name="frmExample" action="" method="POST" onsubmit="return false;">
+
+<select name="PremiumServices">
+	<option value=""></option>
+	<option value="o1">Option 1</option>
+	<option value="o2">Option 2</option>
+	<option value="o3">Option 3</option>
+</select>
+
+<p>
+<input type="Text" name="requiredField" value=""><br>
+</p>
+
+<input type="Button" value="Test" onclick="oForm.validate();">
+</form>
+
+
+</body>
+</html>

@@ -1,0 +1,488 @@
+<HTML>
+<HEAD>
+<TITLE>Request Access For CRIS System - Entry Form</TITLE>
+<!--// load the qForm JavaScript API //-->
+<SCRIPT SRC="../lib/qforms.js"></SCRIPT>
+<!--// you do not need the code below if you plan on just
+       using the core qForm API methods. //-->
+<!--// [start] initialize all default extension libraries  //-->
+<SCRIPT LANGUAGE="JavaScript">
+<!--//
+// specify the path where the "/qforms/" subfolder is located
+qFormAPI.setLibraryPath("../lib/");
+//-->
+</SCRIPT>
+<SCRIPT LANGUAGE="JavaScript">
+// loads all default libraries
+qFormAPI.include("*");
+//-->
+</SCRIPT>
+<SCRIPT LANGUAGE="JavaScript">
+// this is the default struct to use for the blank options to prefix
+// when populating a select box
+stcBlank = new Object();
+stcBlank[""] = " ";
+
+//create a structure to store all the Branch Of Service Grade information
+stcGrades = new Object();
+
+/*********************************************************
+structure containing the Grade information
+*********************************************************/
+stcGrades["af"] = new Object();
+stcGrades["af"]["e1"] = "E-1";
+stcGrades["af"]["e2"] = "E-2";
+stcGrades["af"]["e3"] = "E-3";
+stcGrades["af"]["e4"] = "E-4";
+stcGrades["af"]["e5"] = "E-5";
+stcGrades["af"]["e6"] = "E-6";
+stcGrades["af"]["e7"] = "E-7";
+stcGrades["af"]["e8"] = "E-8";
+stcGrades["af"]["e9"] = "E-9";
+stcGrades["af"]["o1"] = "O-1";
+stcGrades["af"]["o2"] = "O-2";
+stcGrades["af"]["o3"] = "O-3";
+stcGrades["af"]["o4"] = "O-4";
+stcGrades["af"]["o5"] = "O-5";
+stcGrades["af"]["o6"] = "O-6";
+stcGrades["af"]["o7"] = "O-7";
+stcGrades["af"]["o8"] = "O-8";
+stcGrades["af"]["o9"] = "O-9";
+stcGrades["af"]["o10"] = "O-10";
+
+stcGrades["army"] = new Object();
+stcGrades["army"]["e1"] = "E-1";
+stcGrades["army"]["e2"] = "E-2";
+stcGrades["army"]["e3"] = "E-3";
+stcGrades["army"]["e4"] = "E-4";
+stcGrades["army"]["e5"] = "E-5";
+stcGrades["army"]["e6"] = "E-6";
+stcGrades["army"]["e7"] = "E-7";
+stcGrades["army"]["e8"] = "E-8";
+stcGrades["army"]["e9"] = "E-9";
+stcGrades["army"]["o1"] = "O-1";
+stcGrades["army"]["o2"] = "O-2";
+stcGrades["army"]["o3"] = "O-3";
+stcGrades["army"]["o4"] = "O-4";
+stcGrades["army"]["o5"] = "O-5";
+stcGrades["army"]["o6"] = "O-6";
+stcGrades["army"]["o7"] = "O-7";
+stcGrades["army"]["o8"] = "O-8";
+stcGrades["army"]["o9"] = "O-9";
+stcGrades["army"]["o10"] = "O-10";
+
+stcGrades["civ"] = new Object();
+stcGrades["civ"]["gs1"] = "GS-1";
+stcGrades["civ"]["gs2"] = "GS-2";
+stcGrades["civ"]["gs3"] = "GS-3";
+stcGrades["civ"]["gs4"] = "GS-4";
+stcGrades["civ"]["gs5"] = "GS-5";
+stcGrades["civ"]["gs6"] = "GS-6";
+stcGrades["civ"]["gs7"] = "GS-7";
+stcGrades["civ"]["gs8"] = "GS-8";
+stcGrades["civ"]["gs9"] = "GS-9";
+stcGrades["civ"]["gs10"] = "GS-10";
+stcGrades["civ"]["gs11"] = "GS-11";
+stcGrades["civ"]["gs12"] = "GS-12";
+stcGrades["civ"]["gs13"] = "GS-13";
+stcGrades["civ"]["gs14"] = "GS-14";
+stcGrades["civ"]["gs15"] = "GS-15";
+
+stcGrades["cg"] = new Object();
+stcGrades["cg"]["e1"] = "E-1";
+stcGrades["cg"]["e2"] = "E-2";
+stcGrades["cg"]["e3"] = "E-3";
+stcGrades["cg"]["e4"] = "E-4";
+stcGrades["cg"]["e5"] = "E-5";
+stcGrades["cg"]["e6"] = "E-6";
+stcGrades["cg"]["e7"] = "E-7";
+stcGrades["cg"]["e8"] = "E-8";
+stcGrades["cg"]["e9"] = "E-9";
+stcGrades["cg"]["o1"] = "O-1";
+stcGrades["cg"]["o2"] = "O-2";
+stcGrades["cg"]["o3"] = "O-3";
+stcGrades["cg"]["o4"] = "O-4";
+stcGrades["cg"]["o5"] = "O-5";
+stcGrades["cg"]["o6"] = "O-6";
+stcGrades["cg"]["o7"] = "O-7";
+stcGrades["cg"]["o8"] = "O-8";
+stcGrades["cg"]["o9"] = "O-9";
+stcGrades["cg"]["o10"] = "O-10";
+
+stcGrades["marine"] = new Object();
+stcGrades["marine"]["e1"] = "E-1";
+stcGrades["marine"]["e2"] = "E-2";
+stcGrades["marine"]["e3"] = "E-3";
+stcGrades["marine"]["e4"] = "E-4";
+stcGrades["marine"]["e5"] = "E-5";
+stcGrades["marine"]["e6"] = "E-6";
+stcGrades["marine"]["e7"] = "E-7";
+stcGrades["marine"]["e8"] = "E-8";
+stcGrades["marine"]["e9"] = "E-9";
+stcGrades["marine"]["o1"] = "O-1";
+stcGrades["marine"]["o2"] = "O-2";
+stcGrades["marine"]["o3"] = "O-3";
+stcGrades["marine"]["o4"] = "O-4";
+stcGrades["marine"]["o5"] = "O-5";
+stcGrades["marine"]["o6"] = "O-6";
+stcGrades["marine"]["o7"] = "O-7";
+stcGrades["marine"]["o8"] = "O-8";
+stcGrades["marine"]["o9"] = "O-9";
+stcGrades["marine"]["o10"] = "O-10";
+
+stcGrades["navy"] = new Object();
+stcGrades["navy"]["e1"] = "E-1";
+stcGrades["navy"]["e2"] = "E-2";
+stcGrades["navy"]["e3"] = "E-3";
+stcGrades["navy"]["e4"] = "E-4";
+stcGrades["navy"]["e5"] = "E-5";
+stcGrades["navy"]["e6"] = "E-6";
+stcGrades["navy"]["e7"] = "E-7";
+stcGrades["navy"]["e8"] = "E-8";
+stcGrades["navy"]["e9"] = "E-9";
+stcGrades["navy"]["o1"] = "O-1";
+stcGrades["navy"]["o2"] = "O-2";
+stcGrades["navy"]["o3"] = "O-3";
+stcGrades["navy"]["o4"] = "O-4";
+stcGrades["navy"]["o5"] = "O-5";
+stcGrades["navy"]["o6"] = "O-6";
+stcGrades["navy"]["o7"] = "O-7";
+stcGrades["navy"]["o8"] = "O-8";
+stcGrades["navy"]["o9"] = "O-9";
+stcGrades["navy"]["o10"] = "O-10";
+//-->
+</SCRIPT>
+<script language="JavaScript" type="text/javascript">
+<!--
+var myimages=new Array()
+function preloadimages(){
+    for (i=0;i<preloadimages.arguments.length;i++){
+      myimages[i]=new Image()
+      myimages[i].src=preloadimages.arguments[i]
+    }
+}
+//-->
+</script>
+<style type="text/css">
+<--!
+body{font-family: Arial, sans-serif;}
+table {background-color: #FFFFFF; font-family: Arial, sans-serif; color: #000080}
+td.text{font-family: Arial, sans-serif; color: #000080; font-size:  10pt; text-decoration: none;}
+a{font-family: Arial, sans-serif; color: #990033; font-style: bold; text-decoration: none;}
+a:hover{color: #990033; text-decoration: underline;}
+a:visited{color: #336699;}
+a:visited:hover{color: #990033; text-decoration: underline;}
+table.top {background-color: #FFFFFF; font-family: Arial, sans-serif; color: #000080}
+a.top{font-family: Arial, sans-serif; color: #000080; font-weight: bold; font-size: 11pt; text-decoration: none;}
+p.textbody{font-family: Arial, sans-serif; color: #000080; font-size: 11pt; text-decoration: none;}
+p.footer{font-family: Arial, sans-serif; color: #000080; font-size: 8pt; text-decoration: none;}
+p.footer:hover{color: #990033; text-decoration: underline;}
+p.footer:visited{color: #336699;}
+p.footer:visited:hover{color: #990033; text-decoration: underline;}
+</style>
+</HEAD>
+<body bgcolor="#000080" onLoad="preloadimages('images/tcse_96.GIF','images/background_menu.jpg')">
+<TABLE class=top cellSpacing=0 cellPadding=0 width=663 align=center border=0>
+  <TR> 
+    <td align="right" valign="center" height="20"  width="112"> 
+      <div align="left"><IMG height=78 alt ="TRICARE Southeast" src="images/tcse_96.GIF" width=112 border=0 ></div>
+    </td>
+    <td align="left" valign="center" height="20" width="545"  background="images/background_menu.jpg"> 
+      <div align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="4" color="#000080"><b>Request 
+        Access For CRIS System</b></font> </div>
+    </td>
+  </TR>
+</TABLE>
+<TABLE cellSpacing=0 cellPadding=1 width=663 align=center border=0>
+  <TR> 
+    <TD vAlign=top width=535> 
+  <tr> 
+    <td height="6" bgcolor="#cccccc"></td>
+  </tr>
+</TABLE>
+<TABLE width=663 align=center>
+  <TR> 
+    <TD height=31 width="3%">&nbsp;</TD>
+    <TD height=31 class="text"> 
+      <div> 
+        <blockquote>Please enter the required data to request a user id for CRIS 
+          and/or INFOPAC. Upon completion, review and verify the information. 
+          Click the <b>Submit</b> button to process the request.</blockquote>
+      </div>
+    </TD>
+    <TD height=31 width="3%">&nbsp;</TD>
+  </TR>
+</TABLE>
+<TABLE width=663 align=center>
+  <TR> 
+    <TD vAlign=top> 
+      <FORM name="RequestID" action="RACFID3_Acknowledge.cfm" method="post">
+        <TABLE align=center>
+          <TR> 
+            <TD height=11 width="3%">&nbsp;</TD>
+            <TD height=11 width="9%" class="text"> 
+              <div align="center"><B>SSN</B></div>
+            </TD>
+            <TD height=11 colspan="4"> 
+              <!--- Field: RACF_ID_TEMP.SSN--->
+              <INPUT name="SSN" maxlength="9" size=10>
+              &nbsp;<font size="2">(example: 123456789)</font></TD>
+            <TD width="15%" height=11>&nbsp;</TD>
+            <TD width="20%" height=11>&nbsp;</TD>
+            <TD height=11 width="3%">&nbsp;</TD>
+          </TR>
+          <TR> 
+            <TD height=31 width="3%">&nbsp;</TD>
+            <TD height=31 width="9%" class="text"> 
+              <div align="center"><B>Last Name</B></div>
+            </TD>
+            <TD height=31 width="21%">
+              <!--- Field: RACF_ID_TEMP.LAST_NAME --->
+              <input maxlength=50 name=LastName>
+            </TD>
+            <TD height=31 width="12%" class="text"> 
+              <div align="center"><b>First Name</b></div>
+            </TD>
+            <TD height=31 colspan=2>
+              <!--- Field: RACF_ID_TEMP.FIRST_NAME --->
+              <input name=FirstName maxlength=50>
+            </TD>
+            <TD width="15%" height=31 class="text"> 
+              <div align="center"><B>MI</B></div>
+            </TD>
+            <TD width="20%" height=31>
+              <!--- Field: RACF_ID_TEMP.MI --->
+              <input maxlength=4 size=10 name=MI>
+            </TD>
+            <TD height=31 width="3%">&nbsp;</TD>
+          </TR>
+          <TR> 
+            <TD height=11 width="3%">&nbsp;</TD>
+            <TD height=11 width="9%" class="text"> 
+              <div align="center"><b>Facility</b></div>
+            </TD>
+            <TD height=11 colspan="7">
+              <!--- Field: FACILITIES.FACILITY_NM --->
+              <SELECT name="Facility">
+                <OPTION value=""></OPTION>
+                <OPTION value="1">Albany BMC</OPTION>
+                <OPTION value="2">Atlanta BMC</OPTION>
+                <OPTION value="3">Charleston AFB</OPTION>
+                <OPTION value="4">Eisenhower Army Medical Center - Ft Gordon</OPTION>
+                <OPTION value="5">Martin Army Community Hospital - Ft Benning</OPTION>
+                <OPTION value="6">Moncrief Army Community Hospital - Ft Jackson</OPTION>
+                <OPTION value="7">Southern Command Army Health Clinic - SOUTHCOM</OPTION>
+                <OPTION value="8">Lawrence Joel U.S. Army Health and Dental Clinic 
+                - Ft McPherson</OPTION>
+                <OPTION value="9">WINN Army Community Hospital - Ft Stewart</OPTION>
+                <OPTION value="10">Key West BMC</OPTION>
+                <OPTION value="11">Kings Bay BMC</OPTION>
+                <OPTION value="13">MacDill AFB</OPTION>
+                <OPTION value="14">Mayport BMC</OPTION>
+                <OPTION value="15">Moody AFB</OPTION>
+                <OPTION value="16">NH Beaufort</OPTION>
+                <OPTION value="17">NH Charleston</OPTION>
+                <OPTION value="18">NH Jacksonville</OPTION>
+                <OPTION value="19">Patrick AFB</OPTION>
+                <OPTION value="20">Robins AFB</OPTION>
+                <OPTION value="21">Shaw AFB</OPTION>
+                <OPTION value="22">HQ 2nd Recruiting District - Atlanta</OPTION>
+                <OPTION value="23">2nd Recruiting District - SC</OPTION>
+                <OPTION value="24">2nd Recruiting District - West FL (Tampa)</OPTION>
+                <OPTION value="25">2nd Recruiting District - East FL (Jacksonville)</OPTION>
+                <OPTION value="26">2nd Recruiting District - South FL (Miami)</OPTION>
+                <OPTION value="27">6th Corp Army Recruiting Command - SC</OPTION>
+                <OPTION value="29">Athens BMC</OPTION>
+                <OPTION value="30">Lead Agent</OPTION>
+              </SELECT>
+            </TD>
+            <TD height=31 width="3%">&nbsp;</TD>
+          </TR>
+          <TR> 
+            <TD height=11 width="3%">&nbsp;</TD>
+            <TD height=11 width="9%" class="text"> 
+              <div align="center"><b>Branch of Service</b></div>
+            </TD>
+            <TD height=11 width="21%">
+              <!--- Field: RANKS_GRADES.BranchOfServ --->
+              <SELECT name="BranchServ" onChange="objForm.RankGrade.populate(stcGrades[objForm.BranchServ.getValue()], null, null, stcBlank);">
+                <OPTION value=""></OPTION>
+                <OPTION value="af">Air Force</OPTION>
+                <OPTION value="army">Army</OPTION>
+                <OPTION value="civ">Civilian</OPTION>
+                <OPTION value="cg">Coast Guard</OPTION>
+                <OPTION value="marine">Marine Corp</OPTION>
+                <OPTION value="navy">Navy</OPTION>
+              </SELECT>
+            </TD>
+            <TD height=11 width="12%" class="text"> 
+              <div align="center"><b>Grade</b></div>
+            </TD>
+            <TD height=11 colspan=2>
+              <!--- Field: RANKS_GRADES.Grade --->
+              <SELECT name="RankGrade">
+                <OPTION VALUE="">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</OPTION>
+                <OPTION VALUE=""></OPTION>
+                <OPTION VALUE=""></OPTION>
+                <OPTION VALUE=""></OPTION>
+                <OPTION VALUE=""></OPTION>
+                <OPTION VALUE=""></OPTION>
+              </SELECT>
+            </TD>
+            <td width="15%" height=11 class="text"></td>
+            <td width="20%" height=11></td>
+            <TD height=31 width="3%">&nbsp;</TD>
+          </TR>
+          <TR> 
+            <TD height=11 width="3%">&nbsp;</TD>
+            <TD height=11 width="9%" class="text"> 
+              <div align="center"><b>Job Title</b></div>
+            </TD>
+            <TD height=11 width="21%">
+              <!--- Field: RACF_ID_TEMP.JOB_TITLE --->
+              <input maxlength=6 name=JobTitle>
+            </TD>
+            <TD height=11 width="12%" class="text"> 
+              <div align="center"><b>Department</b></div>
+            </TD>
+            <TD height=11 colspan=2>
+              <!--- Field: RACF_ID_TEMP.DEPARTMENT --->
+              <input name=Department maxlength=50>
+            </TD>
+            <td width="15%" height=11 class="text"></td>
+            <td width="20%" height=11></td>
+            <TD height=31 width="3%">&nbsp;</TD>
+          </TR>
+          <TR> 
+            <TD colSpan=8> 
+              <hr>
+            </TD>
+          </TR>
+          <TR> 
+            <TD height=31 width="3%">&nbsp;</TD>
+            <TD height=31 width="9%" class="text"> 
+              <div align="center"><B>CRIS</B></div>
+            </TD>
+            <TD height=31 width="21%">
+              <!--- Field: RACF_ID_TEMP.C --->
+              <SELECT name=CRIS>
+                <OPTION value="Y">Yes</OPTION>
+                <OPTION value="N" selected>No</OPTION>
+              </SELECT>
+            </TD>
+            <TD height=31 width="12%" class="text"> 
+              <div align="center"><b>PIMS</b></div>
+            </TD>
+            <TD height=31 colspan=2>
+              <!--- Field: RACF_ID_TEMP.P --->
+              <SELECT name=PIMS>
+                <OPTION value="Y">Yes</OPTION>
+                <OPTION value="N" selected>No</OPTION>
+              </SELECT>
+            </TD>
+            <TD width="15%" height=31 class="text"> 
+              <div align="center"><B>TMCS</B></div>
+            </TD>
+            <TD width="20%" height=31>
+              <!--- Field: RACF_ID_TEMP.A --->
+              <SELECT name=TMCS>
+                <OPTION value="Y">Yes</OPTION>
+                <OPTION value="N" selected>No</OPTION>
+              </SELECT>
+            </TD>
+            <TD height=31 width="3%">&nbsp;</TD>
+          </TR>
+          <TR> 
+            <TD height=31 width="3%">&nbsp;</TD>
+            <TD height=31 width="9%" class="text"> 
+              <div align="center"><B>RCEN</B></div>
+            </TD>
+            <TD height=31 width="21%">
+              <!--- Field: RACF_ID_TEMP.N --->
+              <SELECT name=RCEN>
+                <OPTION value="Y">Yes</OPTION>
+                <OPTION value="N" selected>No</OPTION>
+              </SELECT>
+            </TD>
+            <TD height=31 width="12%" class="text"> 
+              <div align="center"><b>SRPT</b></div>
+            </TD>
+            <TD height=31 colspan=2>
+              <!--- Field: RACF_ID_TEMP.S --->
+              <SELECT name=SRPT>
+                <OPTION value="Y">Yes</OPTION>
+                <OPTION value="N" selected>No</OPTION>
+              </SELECT>
+            </TD>
+            <TD width="15%" height=31 class="text"> 
+              <div align="center"><B>INFOPAC</B></div>
+            </TD>
+            <TD width="20%" height=31>
+              <!--- Field: RACF_ID_TEMP.I --->
+              <SELECT name=INFOPAC>
+                <OPTION value="Y">Yes</OPTION>
+                <OPTION value="N" selected>No</OPTION>
+              </SELECT>
+            </TD>
+            <TD height=31 width="3%">&nbsp;</TD>
+          </TR>
+          <TR> 
+            <TD colSpan=8> 
+              <hr>
+            </TD>
+          </TR>
+          <TR> 
+            <TD height=31 width="3%">&nbsp;</TD>
+            <TD height=31 width="9%" class="text"> 
+              <div align="center"><B>CRIS Terminal</B></div>
+            </TD>
+            <TD height=31 width="21%">
+              <!--- Field: RACF_ID_TEMP.CRIS_TERMINAL --->
+              <SELECT name=CRISTERM>
+                <OPTION value="Y">Yes</OPTION>
+                <OPTION value="N" selected>No</OPTION>
+              </SELECT>
+            </TD>
+            <TD height=31 width="12%" class="text"> 
+              <div align="center"><b>WEB</b></div>
+            </TD>
+            <TD height=31 colspan=2>
+              <!--- Field: RACF_ID_TEMP.WEB --->
+              <SELECT name=WEB>
+                <OPTION value="Y">Yes</OPTION>
+                <OPTION value="N" selected>No</OPTION>
+              </SELECT>
+            </TD>
+            <TD width="15%" height=31></TD>
+            <TD width="20%" height=31></TD>
+            <TD height=31 width="3%">&nbsp;</TD>
+          </TR>
+          <TR> 
+            <p></p>
+          </TR>
+        </TABLE>
+        <P align=center> 
+          <INPUT type=submit value="Submit">
+          <INPUT type=reset value="Reset Form" name=Reset>
+      </FORM>
+	  <SCRIPT LANGUAGE="Javascript">
+	  <!--//
+	  objForm = new qForm("RequestID");
+	  //-->
+	  </SCRIPT>
+      <p>&nbsp;</p>
+    </TD>
+  </TR>
+</TABLE>
+<table width=663 align=center>
+  <tr> 
+    <td align=middle colspan=2> 
+      <hr>
+      <p align="center"><font size="1" color="#000080">This website is the Official 
+        Web Presence of TRICARE Southeast.<br>
+        Building 38801 38th Street, Fort Gordon GA 30905-5650</font></p>
+      <p align="center"><font size="1" color="#000000"> The content of this page 
+        was updated on Wednesday 08 May, 2002</font></p>
+    </td>
+  </tr>
+</table>

@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<HTML>
+<HEAD>
+	<TITLE>Test Bed</TITLE>
+	<STYLE>
+	<!--
+		p,td,th,div,blockquote { font-family: Arial, Helvetica, sans-serif; font-size: 10pt}
+		h3 { font-family: Arial, Helvetica, sans-serif; background-color: #FFFFFF; border-bottom: thin solid #a3a3a3; color: #000000; font-size: 12pt; text-align: left;}
+		input,option,textarea { font-family: Arial, Helvetica, sans-serif; font-size: 8pt;}
+	-->
+	</STYLE>
+
+<!--// load the qForm JavaScript API //-->
+<SCRIPT SRC="../lib/qforms.js"></SCRIPT>
+<SCRIPT SRC="../lib/wddx.js"></SCRIPT>
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--//
+// set the path to the qForms directory
+qFormAPI.setLibraryPath("../lib/");
+// this loads all the default libraries
+qFormAPI.include("*");
+qFormAPI.errorColor="8080B0";
+
+function __isPositiveInt(){
+	if( parseInt(this.value) < 1 ){
+		this.error = "The " + this.description + " field must contain an integer greater then zero.";
+	}
+}
+_addValidator("isPositiveInt", __isPositiveInt);
+//-->
+</SCRIPT>
+</HEAD>
+
+
+<BODY BGCOLOR="#ffffff">
+
+<FORM Name="AddForm" Action="AddBookFinish.cfm" Method="POST">
+
+Test1 <INPUT TYPE="text" NAME="Test1"><BR>
+Test <INPUT TYPE="text" NAME="Test"><BR>
+Test2 <INPUT TYPE="text" NAME="Test2">
+
+<INPUT TYPE="Button" VALUE="Validate" onClick="oForm.validate();">
+<INPUT TYPE="Button" VALUE="Toggle Test1 onBlur Validate" onClick="oForm.Test1.validate = (!oForm.Test1.validate);">
+<INPUT TYPE="Button" VALUE="Reset" onClick="oForm.reset();">
+</FORM>
+
+<SCRIPT LANGUAGE="JavaScript">
+oForm = new qForm("AddForm");
+//oForm.Test.required=true;
+oForm.Test1.validate = true;
+oForm.Test1.validateExp("this.getValue().length > 0 && this.getValue().length < 11", "Tracking Number must be at least 11 digits.");
+//oForm.Test.validatePositiveInt();
+//oForm.Test.validatePhoneNumber();
+//oForm.Test.format("xxx-xxx-xxxx");
+oForm.Test2.createDependencyTo("Test");
+//oForm.Test.validateExp("this.getValue().length > 2","The test field must contain at least 2 characters!");
+
+</SCRIPT>
+
+
+</BODY>
+</HTML>

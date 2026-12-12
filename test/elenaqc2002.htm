@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+	<title>Untitled</title>
+	
+<SCRIPT SRC="../lib/qforms.js"></SCRIPT>
+	<SCRIPT LANGUAGE="JavaScript">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("../lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	//-->
+</SCRIPT>
+</head>
+
+<body>
+<cfparam name="attributes.msg" default="0">
+<form action="index.cfm" method="post" name="report" id="report">
+<input type="hidden" name="fuseaction" value="rpgreportresults2">
+
+<div align="center">
+	<table>
+	<tr>
+		<td  class = "flabel" nowrap>Start Date:</td>
+		<td nowrap><input type="text" name="startdate" /></td>
+		<td nowrap class = "flabel">End Date:</td>
+		<td nowrap><input type="text" name="enddate" /></td>
+	</tr>
+	<tr><td>&nbsp;</td></tr>	
+</table>
+</div>
+
+<input type="button" value="Validate" onclick="objForm.validate();" />
+</form>
+
+<script language="JavaScript">
+objForm = new qForm("report");
+objForm.required("startdate, enddate");
+objForm.startdate.description = "Start Date";
+objForm.enddate.description = "End Date";
+
+//Elena Aminova
+//This function compares the 2 dates: startdate and enddate and
+//returns an error message in the case if 
+//end date is smaller than start date AND
+//start date is greater than today
+
+function _isDateLT(x){
+	if( Date.parse(this.value) >= Date.parse(this.qForm[x].getValue()) ){
+		this.error = "The " + this.description + " must be less than";
+		this.error += " " + this.qForm[x].description + ".";
+	}
+}
+_addValidator("isDateLT", _isDateLT);
+
+objForm.startdate.validateDateLT("enddate");
+</script>
+</body>
+</html>

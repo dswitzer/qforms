@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Validation Routines</title>
+	<style>
+	<!--
+		p,td,th,div,blockquote { font-family: Arial, Helvetica, sans-serif; font-size: 10pt}
+		h3 { font-family: Arial, Helvetica, sans-serif; background-color: #FFFFFF; border-bottom: thin solid #a3a3a3; color: #000000; font-size: 12pt; text-align: left;}
+		input,option,textarea { font-family: Arial, Helvetica, sans-serif; font-size: 8pt;}
+	-->
+	</style>
+
+<!--// load the qForm JavaScript API //-->
+<script src="../lib/qforms.js"></script>
+
+<script language="JavaScript">
+<!--//
+// set the path to the qForms directory
+qFormAPI.setLibraryPath("../lib/");
+// this loads all the default libraries
+qFormAPI.include("*");
+// change the default error color to use for the background color
+qFormAPI.errorColor = "#ffcc99";
+
+function init(){
+	oForm = new qForm("frmExample");
+
+	oForm.apple.validateAtLeastOne("orange,orange,grape,banana,watermelon");
+}
+
+// [start] validation routine
+function _f_isAtLeastOne(_f){
+	var sFields = this.name + ((typeof _f == "string") ? "," + _removeSpaces(_f) : "");
+	var aFields = sFields.split(","), v = new Array(), d = new Array(), x = ",";
+
+	for( var i=0; i < aFields.length; i++ ){
+		if( !this.qForm[aFields[i]] ) return alert("The field name \"" + aFields[i] + "\" does not exist.");
+		// store the value in an array
+		v[v.length] = this.qForm[aFields[i]].getValue();
+		// if the field name is already in the list, don't add it
+		if( x.indexOf("," + aFields[i] + ",") == -1 ){
+			d[d.length] = this.qForm[aFields[i]].description;
+			x += aFields[i] + ",";
+		}
+	}
+
+	// if all of the form fields has empty lengths, then throw
+	// an error message to the page
+	if( v.join("").length == 0 ){
+		this.error = "At least one of the following fields is required:\n   " + d.join(", ");
+		for( i=0; i < aFields.length; i++ ){
+			if( qFormAPI.useErrorColorCoding && this.qForm[aFields[i]].obj.style ) this.qForm[aFields[i]].obj.style.backgroundColor = qFormAPI.errorColor;
+		}
+	}
+}
+_addValidator("isAtLeastOne", _f_isAtLeastOne, true);
+// [ end ] validation routine
+//-->
+</script>
+</head>
+
+
+<body bgcolor="#ffffff" onload="init();">
+
+<form action="index.cfm" method="post" name="frmExample">
+<p>
+	Pick at least one of the following:<br />
+	<input type="checkbox" name="apple" value="1" style="padding: 5px;"/> apple
+	<input type="checkbox" name="orange" value="1" /> orange
+	<input type="checkbox" name="grape" value="1" /> grape
+	<input type="checkbox" name="banana" value="1" /> banana
+	<input type="checkbox" name="watermelon" value="1" /> watermelon
+</p>
+
+<p>
+	<input name="" type="button" value="Validate" onclick="oForm.validate();"  />
+</p>
+
+</form>
+
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+<head>
+
+<title>MRC Admin -- Add Article</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-
+1">
+
+<link rel="stylesheet" href="/lpamrc.css" type="text/css">
+
+<!-- load the qForm JavaScript API -->
+<SCRIPT SRC="../lib/qforms.js"></SCRIPT>
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+    // specify the path where the qForms subfolder is located
+    qFormAPI.setLibraryPath("../lib/");
+    // loads all default libraries in the js library path
+    qFormAPI.include("*");
+//-->
+</SCRIPT>
+
+</head>
+
+<body bgcolor="#FFFFFF" topmargin="0" marginwidth="0" 
+marginheight="0">
+<table width="750" border="0" cellspacing="0" cellpadding="0" 
+height="472">
+  <tr> 
+    <td colspan="2" valign="top" height="63"> 
+      <p><img src="/images/mrc_banner6.gif" width="750" 
+height="100"></p>
+    </td>
+  </tr>
+  <tr> 
+    <td valign="top" bgcolor="#009999" width="190" rowspan="2">
+      <center> 
+        <table width="185" border="0" cellspacing="1" cellpadding="1">
+          <tr> 
+            <th class="navheader">Medical Info</th>
+          </tr>
+          <tr bgcolor="#FFFFCC"> 
+            <td class="navmenu"><a class="navmenu" 
+href="/dwarfism_types/">Dwarfism 
+              Types</a><br>
+              <a class="navmenu" href="/cond_comp/">Conditions &amp; 
+Complications</a><br>
+              <a class="navmenu" href="/gen_topics/">General 
+Topics</a><br>
+              <a class="navmenu" 
+href="/healthcare/">Healthcare</a><br>
+              <a class="navmenu" href="/glossary/">Dwarfism 
+Glossary</a><br>
+              <a class="navmenu" href="/resources/">Other 
+Resources</a></td>
+          </tr>
+          <tr> 
+            <th class="navheader">Search The MRC</th>
+          </tr>
+          <tr bgcolor="#FFFFCC"> 
+            <td class="navmenu"><a class="navmenu" 
+href="/search/">Basic Search</a><br>
+              <a class="navmenu" href="/search/">Advanced 
+Search</a></td>
+          </tr>
+          <tr> 
+            <th class="navheader">Questions &amp; Answers</th>
+          </tr>
+          <tr bgcolor="#FFFFCC"> 
+            <td class="navmenu" height="71"><a class="navmenu" 
+href="/faq/">Frequently 
+              Asked Questions</a><br>
+              <a class="navmenu" href="/ask/">Ask A Question</a><br>
+              <a class="navmenu" 
+href="http://www.lpaonline.org/lpa_intro.html" target="_blank">About 
+              the LPA</a><br>
+              <a class="navmenu" href="/about_mrc/">About the MRC</a> 
+</td>
+          </tr>
+          <tr> 
+            <th class="navheader">Connect With Us!</th>
+          </tr>
+          <tr bgcolor="#FFFFCC"> 
+            <td height="57"> 
+              <p class="navmenu"><a class="navmenu" 
+href="/registration/">Visitor 
+                Registration</a><br>
+                <a class="navmenu" 
+href="http://www.lpaonline.org/lpa_member.html" target="_blank">LPA 
+                Membership</a><br>
+                <a class="navmenu" href="/ask/">Contact Us</a> </p>
+            </td>
+          </tr>
+          <tr> 
+            <th class="navheader">Legal </th>
+          </tr>
+          <tr bgcolor="#FFFFCC"> 
+            <td height="39"> 
+              <p class="navmenu"><a class="navmenu" 
+href="/legal/">Legal Information</a><br>
+                <a class="navmenu" href="/legal/privacy.html">Privacy 
+Policy</a></p>
+              </td>
+          </tr>
+        </table>
+        <img src="/images/lpa_logo_inv_sm.gif" width="135" 
+height="60">      </center>
+    </td>
+    <td width="560" valign="top" height="2"> 
+      <p><img src="/images/corner.gif" width="25" height="20"><a 
+href=/adm/login.php?op=logout><img src=/images/signout.gif width="74" 
+height="20" border="0"></a><img src="/images/lefttab.gif" width="21" 
+height="20"><a href=/adm/><img src=/images/admtab.gif width="75" 
+height="20" border="0"></a><img src="/images/crosstab.gif" width="25" 
+height="20"><a href="/search/"><img src="/images/searchtab.gif" 
+width="75" height="20" border="0"></a><img src="/images/crosstab.gif" 
+width="25" height="20"><a href="/about_mrc/"><img 
+src="/images/abouttab.gif" width="75" height="20" border="0"></a><img 
+src="/images/crosstab.gif" width="25" height="20"><a href="/"><img 
+src="/images/hometab.gif" width="75" height="20" border="0"></a><img 
+src="/images/righttab.gif" width="22" height="20"></p>
+    </td>
+  </tr>
+  <tr> 
+    <td width="560" valign="top" height="888"> 
+      <table width="555" border="0" cellspacing="0" cellpadding="10">
+        <tr valign="top"> 
+          <td height="772"> 
+          <form name="articleForm" action="armaint.php?op=submit" 
+method="post">
+            <input type='hidden' name='id' value='new'><br>
+
+            <table width=100% border=0 cellspacing=2 cellpadding=4 
+bgcolor=#FFFFFF>
+              <tr>
+                <td colspan=2 align=left bgcolor=#DDDDDD>
+                   <font face="Arial,Helvetica,Sans Serif" 
+size=3><B>MRC Admin -- Add Article</B></font>
+                </td>
+              </tr>
+              <tr>
+                <td width=80 align=right valign=top bgcolor=#DDDDDD>
+                   <font face="Arial,Helvetica,Sans Serif" 
+size=2><B>Title:</B></font>
+                </td>
+                <td align=left bgcolor=#DDDDDD>
+                   <font face="Arial,Helvetica,Sans Serif" size=2>
+                   <input type=text name=ar_title size=60 
+value=''></font>
+                </td>
+              </tr>
+              <tr>
+                <td width=80 align=right valign=top bgcolor=#DDDDDD>
+                   <font face="Arial,Helvetica,Sans Serif" 
+size=2><B>Author:</B></font>
+                </td>
+                <td align=left bgcolor=#DDDDDD>
+                   <font face="Arial,Helvetica,Sans Serif" size=2>
+                   <input type=text name=ar_author size=60 
+value=''></font>
+                </td>
+              </tr>
+              <tr>
+                <td width=80 align=right valign=top bgcolor=#DDDDDD>
+                   <font face="Arial,Helvetica,Sans Serif" 
+size=2><B>Summary:</B></font>
+                </td>
+                <td align=left bgcolor=#DDDDDD>
+                   <font face="Arial,Helvetica,Sans Serif" size=2>
+                   <textarea name=ar_summary cols=45 
+rows=10></textarea></font>
+                </td>
+              </tr>
+              <tr>
+                <td width=80 align=right valign=top bgcolor=#DDDDDD>
+                   <font face="Arial,Helvetica,Sans Serif" 
+size=2><B>URL:</B></font>
+                </td>
+                <td align=left bgcolor=#DDDDDD>
+                   <font face="Arial,Helvetica,Sans Serif" size=2>
+                   <input type=text name=ar_url size=60 
+value=''></font>
+                </td>
+              </tr>
+              <tr>
+                <td width=80 align=right valign=top bgcolor=#DDDDDD>
+                   <font face="Arial,Helvetica,Sans Serif" 
+size=2><B>Info Quality:</B></font>
+                </td>
+                <td align=left bgcolor=#DDDDDD>
+                   <font face="Arial,Helvetica,Sans Serif" size=2>
+                   <select name=ar_iq_id>
+	                       <option label="Excellent" 
+value="1">Excellent</option>
+                               <option label="Good" 
+value="2">Good</option>
+          
+                   </select>
+          
+                </td>
+              </tr>
+            </table>
+            <center>
+            <input type=submit value="Save">&nbsp;&nbsp;
+            <input type=button value="Cancel" 
+onclick='Javascript:window.history.go(-1);'><br>
+            </center>
+          </form>
+          
+<SCRIPT LANGUAGE="JavaScript">
+<!--//
+articleFormObj = new qForm("articleForm");
+
+// make these fields required
+articleFormObj.ar_title.required = true;
+articleFormObj.ar_url.required = true;
+//-->
+</SCRIPT>          
+          </td>
+        </tr>
+        <tr> 
+          <td> 
+            <p class="footerlinks"><a href="/index.php">Home</a> 
+              | <a href="/about_mrc/">About the MRC</a> | <a 
+href="/legal/privacy.html">Privacy 
+              Policy</a> | <a href="/legal/">Legal</a> | <a 
+href="/about_mrc/contact.html">Contact 
+              Us</a></p>
+            <p class="fineprint">All content within the LPA Medical 
+Resource Center, 
+              except where indicated, is ©2003 Little People of 
+America, Inc. 
+              All rights reserved. All other articles, documents and 
+publications 
+              herein are copyrighted by their respective authors and 
+are used 
+              by express permission. No content herein may be used 
+elsewhere without 
+              express written permission from the copyright holder
+(s). </p>  
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

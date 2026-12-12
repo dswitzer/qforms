@@ -1,0 +1,73 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<HTML>
+<HEAD>
+	<TITLE>qForms Examples: </TITLE>
+	<!--// load the documentation style sheet //-->
+	<LINK REL="StyleSheet" HREF="../docs/css/docs.css" TYPE="text/css" MEDIA="screen">
+	<!--// load the qForm JavaScript API //-->
+	<SCRIPT SRC="../lib/qforms.js"></SCRIPT>
+	<SCRIPT LANGUAGE="JavaScript">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("../lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	//-->
+	</SCRIPT>
+
+	<SCRIPT LANGUAGE="JavaScript">
+	<!--//
+	function init(){
+		// initialize the qForm object
+		oForm = new qForm("frmExample");
+		
+		oForm.Phone.validateFormat("Phone");
+		oForm.SSN.validateFormat("SSN");
+		oForm.Zip.validateFormat("Zip");
+		oForm.Item.validateFormat("xx-xxx-xxxx");
+	}
+	//-->
+	</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="#ffffff" onLoad="init();">
+
+<P><TABLE WIDTH="800" BORDER="0" CELLSPACING="0" CELLPADDING="0" ALIGN="Center">
+<TR>
+	<TD WIDTH="800" COLSPAN="3"><IMG SRC="../docs/images/top.gif" WIDTH="800" HEIGHT="132" BORDER="0" ALT=""></TD>
+</TR>
+<TR>
+	<TD WIDTH="60" BACKGROUND="../docs/images/left.gif"><IMG SRC="../docs/images/spacer.gif" WIDTH="60" HEIGHT="250" BORDER="0" ALT=""></TD>
+	<TD ALIGN="Left" VALIGN="Top">
+	<!--// [start] insert main content //-->
+
+<FORM ACTION="showdata.htm" METHOD="GET" NAME="frmExample">
+<P>Phone:<BR>
+<INPUT TYPE="Text" NAME="Phone" SIZE="40"></P>
+
+<P>SSN:<BR>
+<INPUT TYPE="Text" NAME="SSN" SIZE="40"></P>
+
+<P>Zip Code:<BR>
+<INPUT TYPE="Text" NAME="Zip" SIZE="40"></P>
+
+<P>Item (Format: xx-xxx-xxxx):<BR>
+<INPUT TYPE="Text" NAME="Item" SIZE="40"></P>
+
+<INPUT TYPE="Button" VALUE="Validate" onClick="oForm.validate()">
+<INPUT TYPE="Reset" VALUE="Reset">
+</FORM>
+
+	<!--// [ end ] insert main content //-->
+	<IMG SRC="../docs/images/spacer.gif" WIDTH="680" HEIGHT="1" BORDER="0" ALT=""><BR>
+	</TD>
+	<TD WIDTH="60" BACKGROUND="../docs/images/right.gif"><IMG SRC="../docs/images/spacer.gif" WIDTH="60" HEIGHT="250" BORDER="0" ALT=""></TD>
+</TR>
+<TR>
+	<TD WIDTH="800" COLSPAN="3"><IMG SRC="../docs/images/bottom.gif" WIDTH="800" HEIGHT="110" BORDER="0" ALT=""></TD>
+</TR>
+</TABLE></P>
+
+</BODY>
+</HTML>

@@ -1,0 +1,121 @@
+<html>
+<head>
+	<title>Untitled</title>
+	<script language="JavaScript" src="../lib/qforms.js"></script>
+	<SCRIPT LANGUAGE="JavaScript" TYPE="text/javascript">
+    <!--
+	function _f_setValue(value, bReset, doEvents){
+		this.lastValue = this.getValue();
+		var reset = _param(arguments[1], true, "boolean");
+		var doEvents = _param(arguments[2], true, "boolean");
+		var type = (this.type.substring(0,6) == "select") ? "select" : this.type;
+
+		if( type == "select" ){
+			var bSelectOne = (this.type == "select-one") ? true : false;
+			value = "," + value + ",";
+			bLookForFirst = true; // if select-one type, then only select the first value found
+			// if the select box is not a container
+			if( !this.container ){
+				// loop through all element in the array for this field
+				for( var i=0; i < this.obj.length; i++ ){
+					//var v = (!!this.obj[i].value) ? this.obj[i].value : this.obj[i].text;
+					// Handle select-one text box resets to an option with a zero length value
+					var v = this.obj[i].value;
+					bSelectItem = (value.indexOf("," + v + ",") > -1) ? true : false;
+					if( bSelectItem && (bLookForFirst || !bSelectOne) ) this.obj[i].selected = true;
+					else if( reset || bSelectOne) this.obj[i].selected = false;
+					if( bSelectItem && bLookForFirst ) bLookForFirst = false;
+				}
+			// if the select box is a container, then search through the container's original contents
+			} else {
+				newValues = new Object();
+				for( var i=0; i < this.boundContainers.length; i++ ){
+					var sCName = this.qForm._name + "_" + this.boundContainers[i];
+					// check to see if the container exists, if it does check for the value
+					if( qFormAPI.containers[sCName] ){
+						// loop through all the container objects
+						for( key in qFormAPI.containers[sCName] ){
+							// if the key is in the container, then make sure to add the value
+							if( value.indexOf("," + key + ",") > -1 ){
+								newValues[key] = qFormAPI.containers[sCName][key];
+							}
+						}
+					}
+				}
+				// populate the container values
+				this.populate(newValues, reset)
+			}
+
+		} else if( (type == "checkbox") || (type == "radio") ){
+			// if more then one checkbox
+			if( !!this.obj[0] ){
+				// surround the value by commas for detection
+				value = "," + value + ",";
+				// loop through all checkbox elements, and if a checkbox is checked, grab the value
+				for( var i=0; i < this.obj.length; i++ ){
+					if( value.indexOf("," + this.obj[i].value + ",") > -1 ) this.obj[i].checked = true;
+					else if( reset ) this.obj[i].checked = false;
+				}
+			// otherwise, store the value of the field (if checkmarked) into the list
+			} else if( this.obj.value == value ){
+				this.obj.checked = true;
+			} else if( reset ){
+				this.obj.checked = false;
+			}
+
+		} else {
+			this.obj.value = (!value) ? "" : value;
+		}
+
+		// run the trigger events
+		if( doEvents ){
+			this.triggerEvent("onblur");
+			// run the onchange event if the value has changed
+			if( this.lastValue != value ) this.triggerEvent("onchange");
+		}
+		// run the onSetValue method
+		this.onSetValue();
+
+		return true;
+	}
+	Field.prototype.setValue = _f_setValue;
+    //-->
+    </SCRIPT>
+</head>
+
+<body>
+
+<form name="frmSetValue" method="post">
+
+	<TABLE BORDER="0" CELLSPACING="1" CELLPADDING="1">
+      <TR>
+          <TD><SELECT name="selectOneBoxAlpha">
+		  		<option value="">[None]
+				<option value="active">Active
+				<option value="archive">Archive
+              </SELECT>
+          </TD>
+      </TR>
+	  <TR>
+          <TD><SELECT name="selectOneBoxNumeric">
+		  		<option value="">[None]<option value="1">Leaseholding</option><option value="3">Non-Leaseholding</option>
+              </SELECT>
+          </TD>
+      </TR>
+	  <tr>
+	  	<td><a href="javascript: void 0;" onclick="qForm_frmSetValue.setFields(fieldValues);">Set it</a>&nbsp;<a href="javascript: void 0;" onclick="qForm_frmSetValue.reset();">Reset it</a></td>
+	  </tr>
+   </TABLE>
+</form>
+
+<script language="JavaScript">
+qForm_frmSetValue = new qForm("frmSetValue");
+
+var fieldValues = new Object();
+fieldValues['selectOneBoxAlpha'] = 'active';
+fieldValues['selectOneBoxNumeric'] = '1';
+</script>
+
+</body>
+</html>
+

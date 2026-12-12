@@ -1,0 +1,438 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<HTML>
+<HEAD>
+	<TITLE>Test Bed</TITLE>
+	<!--// load the qForm JavaScript API //-->
+	<SCRIPT SRC="../lib/qforms.js"></SCRIPT>
+	<SCRIPT SRC="../lib/wddx.js"></SCRIPT>
+
+	<SCRIPT LANGUAGE="JavaScript">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("../lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+
+	function init(){
+		// initialize the qForm object
+		objForm = new qForm("AddForm");
+
+		// make these fields required
+		objForm.required("Title, Location, Owner, ISBN, Author, Copies");
+
+		// if ISBN Length Not Equal 10, error
+		objForm.ISBN.validateExp("this.getValue().length != 10","ISBN must be exactly 10 characters");
+	}
+	//-->
+	</SCRIPT>
+</HEAD>
+
+
+<BODY BGCOLOR="#ffffff" onLoad="init()">
+
+Add New Book<BR>
+Required Fields are in red
+
+<FORM Name="AddForm" Action="AddBookFinish.cfm" Method="POST">
+<INPUT TYPE="HIDDEN" NAME="Title_REQUIRED" VALUE="You did not supply a Title">
+<INPUT TYPE="HIDDEN" NAME="Location_REQUIRED" VALUE="You did not supply a Location">
+<INPUT TYPE="HIDDEN" NAME="Owner_REQUIRED" VALUE="You did not supply an Owner">
+<INPUT TYPE="HIDDEN" NAME="ISBN_REQUIRED" VALUE="You did not supply an ISBN Number">
+<INPUT TYPE="HIDDEN" NAME="Author_REQUIRED" VALUE="You did not supply an Author">
+<INPUT TYPE="HIDDEN" NAME="Copies_REQUIRED" VALUE="You did not supply a Copies Number">
+<INPUT TYPE="HIDDEN" NAME="Copies_INTEGER">
+
+<!--
+
+-->
+<TABLE Border="10" BGCOLOR="FFCC99">
+<TR>
+        <TH Align="Right"><FONT color="red">Title:</FONT></TH>
+        <TD><INPUT TYPE="TEXT" NAME="Title" SIZE="50" MAXLENGTH="255" Value=""></TD>
+</TR>
+<TR>
+        <TH Align="Right">KeyWords:</TH>
+        <TD><SELECT NAME="Keyword" Size="3" MULTIPLE>
+                <OPTION Value="" Selected>NONE
+                <OPTION Value="2">Database
+                <OPTION Value="7">Internet
+                <OPTION Value="3">MS Access
+                <OPTION Value="1">NT
+                <OPTION Value="4">Oracle
+                <OPTION Value="5">Programming
+                <OPTION Value="6">UNIX
+
+        </SELECT>
+        </TD>
+</TR>
+
+<TR>
+        <TH Align="Right"><FONT color="red">Owner:</FONT></TH>
+        <TD>
+
+                <INPUT TYPE="HIDDEN" NAME="Owner" Value="wfj26">
+                wfj26
+
+        </TD>
+</TR>
+<TR>
+        <TH Align="Right"><FONT color="red">Location:</FONT></TH>
+        <TD><INPUT TYPE="TEXT" NAME="Location" SIZE="50" MAXLENGTH="50" Value=""></TD>
+</TR>
+<TR>
+        <TH Align="Right"><FONT color="red">ISBN:</FONT></TH>
+        <TD><INPUT TYPE="TEXT" NAME="ISBN" SIZE="10" MAXLENGTH="10" Value="">
+         <FONT color="red" size="-1"><B>9 digits, 10th a number or character, no -'s</B></FONT></TD>
+</TR>
+<TR>
+        <TH Align="Right"><FONT color="red">Author:</FONT></TH>
+        <TD><INPUT TYPE="TEXT" NAME="Author" SIZE="50" MAXLENGTH="50" Value=""></TD>
+</TR>
+<TR>
+        <TH Align="Right">Year:</TH>
+
+
+
+
+        <TD><SELECT NAME="Year" Size="1">
+                        <OPTION>1961
+                        <OPTION>1962
+                        <OPTION>1963
+                        <OPTION>1964
+                        <OPTION>1965
+
+
+
+                        <OPTION>1966
+
+
+
+                        <OPTION>1967
+
+
+
+                        <OPTION>1968
+
+
+
+                        <OPTION>1969
+
+
+
+                        <OPTION>1970
+
+
+
+                        <OPTION>1971
+
+
+
+                        <OPTION>1972
+
+
+
+                        <OPTION>1973
+
+
+
+                        <OPTION>1974
+
+
+
+                        <OPTION>1975
+
+
+
+                        <OPTION>1976
+
+
+
+                        <OPTION>1977
+
+
+
+                        <OPTION>1978
+
+
+
+                        <OPTION>1979
+
+
+
+                        <OPTION>1980
+
+
+
+                        <OPTION>1981
+
+
+
+                        <OPTION>1982
+
+
+
+                        <OPTION>1983
+
+
+
+                        <OPTION>1984
+
+
+
+                        <OPTION>1985
+
+
+
+                        <OPTION>1986
+
+
+
+                        <OPTION>1987
+
+
+
+                        <OPTION>1988
+
+
+
+                        <OPTION>1989
+
+
+
+                        <OPTION>1990
+
+
+
+                        <OPTION>1991
+
+
+
+                        <OPTION>1992
+
+
+
+                        <OPTION>1993
+
+
+
+                        <OPTION>1994
+
+
+
+                        <OPTION>1995
+
+
+
+                        <OPTION>1996
+
+
+
+                        <OPTION>1997
+
+
+
+                        <OPTION>1998
+
+
+
+                        <OPTION>1999
+
+
+
+                        <OPTION>2000
+
+
+
+                        <OPTION SELECTED>2001
+
+
+
+                        <OPTION>2002
+
+
+
+                        <OPTION>2003
+
+
+
+                        <OPTION>2004
+
+
+
+                        <OPTION>2005
+
+
+
+                        <OPTION>2006
+
+
+
+                        <OPTION>2007
+
+
+
+                        <OPTION>2008
+
+
+
+                        <OPTION>2009
+
+
+
+                        <OPTION>2010
+
+
+
+                        <OPTION>2011
+
+
+
+                        <OPTION>2012
+
+
+
+                        <OPTION>2013
+
+
+
+                        <OPTION>2014
+
+
+
+                        <OPTION>2015
+
+
+
+                        <OPTION>2016
+
+
+
+                        <OPTION>2017
+
+
+
+                        <OPTION>2018
+
+
+
+                        <OPTION>2019
+
+
+
+                        <OPTION>2020
+
+
+
+                        <OPTION>2021
+
+
+
+                        <OPTION>2022
+
+
+
+                        <OPTION>2023
+
+
+
+                        <OPTION>2024
+
+
+
+                        <OPTION>2025
+
+
+
+                        <OPTION>2026
+
+
+
+                        <OPTION>2027
+
+
+
+                        <OPTION>2028
+
+
+
+                        <OPTION>2029
+
+
+
+                        <OPTION>2030
+
+
+
+                        <OPTION>2031
+
+
+
+                        <OPTION>2032
+
+
+
+                        <OPTION>2033
+
+
+
+                        <OPTION>2034
+
+
+
+                        <OPTION>2035
+
+
+
+                        <OPTION>2036
+
+
+
+                        <OPTION>2037
+
+
+
+                        <OPTION>2038
+
+
+
+                        <OPTION>2039
+
+
+
+                        <OPTION>2040
+
+
+
+                        <OPTION>2041
+
+
+        </SELECT>
+        </TD>
+</TR>
+<TR>
+        <TH Align="Right">Volume:</TH>
+        <TD><INPUT TYPE="TEXT" NAME="Volume" SIZE="20" MAXLENGTH="20" Value=""></TD>
+</TR>
+<TR>
+        <TH Align="Right"><FONT color="red">Copies:</FONT></TH>
+        <TD><INPUT TYPE="TEXT" NAME="Copies" SIZE="4" MAXLENGTH="4" Value=""></TD>
+</TR>
+<TR>
+        <TH Align="Right">Notes:</TH>
+        <TD><INPUT TYPE="TEXT" NAME="Notes" SIZE="50" MAXLENGTH="100" Value=""></TD>
+</TR>
+<TR>
+        <TH Align="Right">Personal<BR>Copy:</TH>
+        <TD><INPUT TYPE="checkbox" NAME="PersonalCopy" VALUE="Y"></TD>
+</TR>
+
+</TABLE></P>
+<INPUT TYPE="SUBMIT" VALUE="Add Book"><P>
+<INPUT TYPE="RESET" VALUE="Clear Form">
+</FORM>
+
+
+
+</BODY>
+</HTML>

@@ -1,0 +1,37 @@
+<html>
+<head>
+	<!--// load the qForm JavaScript API //-->
+	<script type="text/javascript" src="../lib/qforms.js"></script>
+	
+	<script type="text/javascript">
+		// set the path to the qForms directory
+		qFormAPI.setLibraryPath("../lib/");
+		// this loads all the default libraries
+		qFormAPI.include("*");
+	//-->
+	</script>
+</head>
+<body>
+
+<form action="#" method="post" name="frm">
+	<label><input type="radio" name="sntPayment" value="3"  /> Required</label> &nbsp; 
+	<label><input type="radio" name="sntPayment" value="1" /> Optional</label> &nbsp; 
+	<label><input type="radio" name="sntPayment" value="0"  /> Not accepted</label>
+	<input type="submit" />
+</form>
+
+<script language="javascript" type="text/javascript">
+	<!-- // <![CDATA[
+	
+	// instantiate qforms
+	objForm = new qForm("frm");
+	
+	// force selection of a payment mechanism
+	objForm.sntPayment.description = "Payment method";
+	objForm.sntPayment.required = true;
+
+	// ]]> -->
+</script>
+
+</body>
+</html>

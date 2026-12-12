@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<HTML>
+<HEAD>
+	<TITLE>Test Bed</TITLE>
+	<STYLE>
+	<!--
+		p,td,th,div,blockquote { font-family: Arial, Helvetica, sans-serif; font-size: 10pt}
+		h3 { font-family: Arial, Helvetica, sans-serif; background-color: #FFFFFF; border-bottom: thin solid #a3a3a3; color: #000000; font-size: 12pt; text-align: left;}
+		input,option,textarea { font-family: Arial, Helvetica, sans-serif; font-size: 8pt;}
+	-->
+	</STYLE>
+
+<!--// load the qForm JavaScript API //-->
+<SCRIPT SRC="../lib/qforms.js"></SCRIPT>
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--//
+// set the path to the qForms directory
+qFormAPI.setLibraryPath("../lib/");
+// this loads all the default libraries
+qFormAPI.include("*");
+
+function init(){
+}
+//-->
+</SCRIPT>
+</HEAD>
+
+
+<BODY BGCOLOR="#ffffff" onLoad="init();">
+
+<form action="foo.cfm" name="form1" id="form1">
+<input type="text" name="fieldone">
+<a href="#" onclick="return submit_form1('Submit')">Submit</a>
+<input type="submit">
+</form>
+<script>
+objForm1 = new qForm("form1");
+objForm1.fieldone.required = true;
+</script>
+
+<form action="foo.cfm" name="form2" id="form2">
+<input type="text" name="fieldone">
+<a href="#" onclick="return submit_form2('Submit')">Submit</a>
+<input type="submit">
+</form>
+<script>
+objForm2 = new qForm("form2");
+objForm2.fieldone.required = true;
+</script>
+
+<script>
+function submit_form1(action)
+{
+	if( !qFormAPI.validate('form1') ){return true;}
+	else {document.forms.form1.submit(); return false;}
+}
+
+function submit_form2(action)
+{
+	if( !qFormAPI.validate('form2') ){return true;}
+	else {document.forms.form2.submit(); return false;}
+}
+</script>
+
+
+</BODY>
+</HTML>

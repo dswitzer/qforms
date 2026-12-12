@@ -1,0 +1,133 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Checkbox Select Range</title>
+	<style>
+	<!--//
+		body {
+			font-family: Arial, Helvetica, sans-serif; 
+			font-size: 10pt;
+		}
+		h3 {
+			border-bottom: thin solid #a3a3a3;
+		}
+		input, option, select, textarea {
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 8pt;
+		}
+	//-->
+	</style>
+
+	<!--// load the qForm JavaScript API //-->
+	<script src="../lib/qforms.js"></script>
+	
+	<script language="JavaScript">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("../lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	// load the checkboxSelectRange module
+	qFormAPI.include("checkboxSelectRange", "../add-ons/");
+	//-->
+	</script>
+	
+	<script language="JavaScript">
+	<!--//
+	function init(){
+		oForm = new qForm("frmExample");
+		// make the itemId field a checkbox select range element
+		// this only will allow you to select ranges of checkbox
+		// items by holding the shift key
+		oForm.itemId.createCheckboxRange();
+
+		oForm.personId.createCheckboxRange();
+	}
+
+	// set the event hanlder to be trigger when the checkbox range selector is triggered
+	Field.prototype.onCheckboxRangeSelection = highlightCheckboxItem;
+
+	// example of some code that will highlight the line checked
+	function highlightCheckboxItem(element, checked){
+		// get the name of the element to change the background color of
+		var sElementId = element.name + "_" + element.value;
+		// this is where the reference to the element is stored
+		var oElement;
+
+		// if a modern browser
+		if( document.getElementById ) oElement = document.getElementById(sElementId);
+		// if IE 4
+		else if ( document.all ) oElement = document.all[sElementId];
+		// otherwise, cancel
+		else return false;
+
+		if( checked ) oElement.style.backgroundColor = "#ffff80";
+		else oElement.style.backgroundColor = "";
+	}
+	//-->
+	</script>
+</head>
+
+
+<body bgcolor="#ffffff" onload="init();">
+
+<form name="frmExample" action="" method="POST" onsubmit="return false;">
+	<div id="personId_1">
+		<input type="checkbox" name="personId" value="1" />
+		Person 1
+	</div>
+
+	<br /><br />
+
+	<div id="itemId_1">
+		<input type="checkbox" name="itemId" value="1" />
+		Item 1
+	</div>
+	<div id="itemId_2">
+		<input type="checkbox" name="itemId" value="2" />
+		Item 2
+	</div>
+	<div id="itemId_3">
+		<input type="checkbox" name="itemId" value="3" />
+		Item 3
+	</div>
+	<div id="itemId_4">
+		<input type="checkbox" name="itemId" value="4" />
+		Item 4
+	</div>
+	<div id="itemId_5">
+		<input type="checkbox" name="itemId" value="5" />
+		Item 5
+	</div>
+	<div id="itemId_6">
+		<input type="checkbox" name="itemId" value="6" />
+		Item 6
+	</div>
+	<div id="itemId_7">
+		<input type="checkbox" name="itemId" value="7" />
+		Item 7
+	</div>
+	<div id="itemId_8">
+		<input type="checkbox" name="itemId" value="8" />
+		Item 8
+	</div>
+	<div id="itemId_9">
+		<input type="checkbox" name="itemId" value="9" />
+		Item 9
+	</div>
+	<div id="itemId_10">
+		<input type="checkbox" name="itemId" value="10" />
+		Item 10
+	</div>
+	
+	<p>
+		<input type="button" value="Load Defaults" onclick="oForm.setFields({'personId':'1','itemId':'2,4,5,7,9,10'});">
+		<input type="button" value="Dump" onclick="oForm.dump();">
+		<input type="button" value="Clear" onclick="oForm.reset(true);">
+	</p>
+
+</form>
+
+</body>
+</html>

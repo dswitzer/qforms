@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<HTML>
+<HEAD>
+	<TITLE>qForms Examples: Simple Form #1</TITLE>
+	<!--// load the documentation style sheet //-->
+	<LINK REL="StyleSheet" HREF="../../docs/css/docs.css" TYPE="text/css" MEDIA="screen">
+	<SCRIPT>
+	function init(){
+		test =  new opener.top.test();
+		return false;
+		
+		// initialize the qForm object
+		objForm = new opener.top.qForm("frmExample", null, "self.frmForm.wndTest");
+		
+		// make these fields required
+		objForm.required("Name, Email");
+	}
+	</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="#ffffff" onLoad="init()">
+
+<P><B CLASS="Heading">Simple Form #1</B><BR>
+This is a simple example form. It demos how to initialize a qForm object as well as how to
+make certain fields required.</P>
+
+<FORM ACTION="test.cfm" METHOD="GET" NAME="frmExample">
+<P>Name: [*]<BR>
+<INPUT TYPE="Text" NAME="Name" SIZE="40"></P>
+
+<P>E-mail: [*]<BR>
+<INPUT TYPE="Text" NAME="Email" SIZE="40"></P>
+
+<P>Company:<BR>
+<INPUT TYPE="Text" NAME="Company" SIZE="40"></P>
+
+<BLOCKQUOTE>[*] Required fields</BLOCKQUOTE>
+
+<P>
+<INPUT TYPE="Submit" VALUE="Submit">
+<INPUT TYPE="Reset">
+<INPUT TYPE="Button" VALUE="Test" onClick="objForm.submitCheck()">
+</FORM>
+
+<P ALIGN="Center">
+[<A HREF="" onClick="self.close();">Close Window</A>]
+</P>
+
+
+</BODY>
+</HTML>

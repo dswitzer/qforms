@@ -1,0 +1,35 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<HTML>
+<HEAD>
+	<TITLE>qForms Examples: Simple Form #1</TITLE>
+	<!--// load the documentation style sheet //-->
+	<LINK REL="StyleSheet" HREF="../../docs/css/docs.css" TYPE="text/css" MEDIA="screen">
+	<SCRIPT>
+	function init(){
+		popUpWindow("window.htm", 400, 400, "wndTest");
+	}
+	// pop up a new window
+	function popUpWindow(URL,width,height,windowName,resizable,scrollbars){
+		windowName = (windowName) ? windowName : "popUpWindow";
+		resizable = (resizable) ? resizable : "yes";
+		scrollbars = (scrollbars) ? scrollbars : "yes";
+	
+		// calculate the center of the screen for positioning window there	
+		var xPos = Math.round( (screen.width/2) - (width/2) );
+		var yPos = Math.round( (screen.height/2) - (height/2) );
+	
+		// create a new window that should appear centered in the screen
+		var w = window.open(URL,windowName,"status=yes,location=no,menubar=no,toolbar=no,resizable=" + resizable + ",scrollbars=" + scrollbars + ",width=" + width + ",height=" + height + ",left=" + xPos + ",top=" + yPos + ",screenX=" + xPos + ",screenY=" + yPos, true);
+		w.focus();
+	}
+	</SCRIPT>
+</HEAD>
+
+<BODY BGCOLOR="#ffffff" onLoad="init()">
+
+<P>This frame launches the window.</P>
+
+
+</BODY>
+</HTML>

@@ -1,0 +1,364 @@
+BODY {
+    font-family:        Arial, Verdana, Helvetica;
+    font-size:          12px;
+    color:              #000000;
+    background-color:   #efefef;
+}
+
+P {
+    font-family:        Arial;
+    font-size:          12px;
+}
+
+A {
+    text-decoration:    none;
+    font-style:         normal;
+    color:              #0000CC;
+}
+
+A:hover {
+    text-decoration:    underline;
+}
+
+DIV {
+    font-family:        Arial;
+    font-size:          12px;
+}
+
+TD {
+    font-family:        Arial;
+    font-size:          12px;
+}
+
+.PREFS {
+    background-color:   #EEEEEE;
+    padding:            10;
+    text-align:         left;
+    padding:            0 0 10 0;                                                                 
+}
+
+.PREFS .HEADING {
+    color:              #800000;
+    font-size:          16px;
+    font-style:         bold;
+    text-align:         center;
+    background-color:   #CCCCCC;
+    width:              500;
+}
+
+.PREFS .SUBHEADING {
+    color:              #000000;
+    font-size:          12px;
+    font-style:         bold;
+    background-color:   #DDDDDD;
+    text-align:         center;
+    margin-left:        20;
+    margin-right:       20;
+    width:              430;
+}
+
+.ERROR {
+    font-family:        Arial;
+    font-size:          13px;
+    color:              #9c0000;
+}
+
+.LABEL {
+    font-family:        Arial;
+    font-size:          11px;
+    font-weight:        normal;
+}
+
+.LABEL EM {
+    font-family:        Arial;
+    font-size:          11px;
+    color:              #9c0000;
+}
+
+.SETUPTITLE {
+    font-family : Arial;
+    font-size : 15px;
+    color : #6666cc;
+    font-weight : bold;
+}
+
+.MODULETITLEBAR {
+    font-family:        Arial;
+    font-size:          13px;
+    font-weight:        bold;
+    color:              #eeeeee;
+    background-color:   #ff6600;
+    text-align:         center;
+    padding:            1;
+}
+
+.SETUPSECTIONBAR {
+    font-family:        Arial;
+    font-size:          12px;
+    background-color:   #ff6600;
+    color:              #eeeeee;
+    font-weight:        bold;
+}
+
+
+.SECTIONBAR {
+    font-family:        Arial;
+    font-size:          12px;
+    background-color:   #cecfce;
+    font-weight:        bold;
+}
+
+.SECTIONBARBUTTONS {
+    font-family:        Arial;
+    font-size:          12px;
+    background-color:   #cecfce;
+    font-weight:        normal;
+    text-align:         right;
+}
+
+.SECTIONBAR EM {
+    font-style:         normal;
+    font-weight:        normal;
+}
+
+.STATUSBAR {
+    font-family:        Arial;
+    font-size:          12px;
+    background-color:   rgb(230, 230, 230);
+    font-weight:        normal;
+    text-align:         left;
+    padding:            3;
+}
+
+.OPTIONBAR {
+    font-family:        Arial;
+    font-size:          12px;
+    background-color:   rgb(210, 210, 210);
+    text-align:         center;
+}
+
+.ACTIONBAR {
+    font-family:        Arial;
+    font-size:          12px;
+    background-color:   #ffffff;
+    font-weight:        normal;
+    text-align:         left;
+    padding:            1;
+}
+
+.SUBSECTIONBAR {
+    font-family:        Arial;
+    font-size:          12px;
+    font-weight:        bold;
+    text-align:         left;
+}
+
+.NOTE {
+    font-family:        Arial;
+    font-size:          11px;
+    background-color:   #EEEEEE;
+    text-align:         left;
+    margin-left:        50px;
+    margin-right:       50px;
+}
+
+.NOTE EM {
+    font-weight:        bold;
+    font-style:         normal;
+}
+
+FORM {
+    margin-bottom:      0;
+}
+
+.FORMBACKGROUND {
+    background-color:   #ffffff;
+}
+
+.FORMBACKGROUNDLABEL {
+    background-color:   #eeeeee;
+    font-family:        Arial;
+    font-size:          11px;
+}
+
+.NAVBAR {
+    font-family:        Arial;
+    font-size:          10;
+    font-weight:        normal;
+}
+
+.NAVBARSELECTED {
+    font-family:        Arial;
+    font-size:          13px;
+    font-weight:        bold;
+    color:              #eeeeee;
+    background-color:   #ff6600;
+}
+
+.NAVBARNOTSELECTED {
+    color:              #000000;
+    background-color:   #cecfce;
+}
+
+.NAVBARCONTENT {
+    background-color:   #ff6600;
+    color:              #eeeeee;
+    font-size:          12px;
+    font-weight:        normal; 
+}
+
+.CATEGORYTAB {
+    color:              #101010;
+}
+
+.ITEMTAB {
+    font-family:        Arial;
+    font-size:          12px;
+    font-weight:        normal;
+    color:              #eeeeee;
+    background-color:   #ff6600;
+}
+
+.SETUPNOTES {
+    background-color:   #eeeeee;
+    font-family:        Arial;
+    font-size:          11px;
+
+}
+
+.HEADERLINK {
+    color:              #000000;
+    font-weight:        bold;
+}
+
+.DTH {
+    color:              #000000;
+    background-color:   #cecfce;
+}
+
+.DTRA {
+    background-color:   #ffffff;
+}
+
+.DTRB {
+    background-color:   #efefef;
+}
+
+.MAINBACKGROUND {
+    background-color:   #ffffff;
+}
+
+SELECT {
+    font-size:          11px;
+}
+
+INPUT {  
+    font-size:          11px;
+}
+ 
+TEXTAREA {
+    font-size:          11px;
+}
+
+.CL {  
+    font-family:        Arial;
+    font-size:          11px;
+}
+
+.CH { 
+    color:              #eeeeee;
+    background-color:   #9c9ae9;
+    font-family:        Arial;
+    font-size:          11px;
+
+}
+ 
+.TABSELECTED {
+    border:                 black solid;
+    border-color:           black solid;
+    border-width:           1 1 0 1;
+    font-family:            Arial;
+    font-size:              12px;
+    background-color:       #eeeeee;
+}
+
+.TABNOTSELECTED {
+    border:                 black solid;
+    border-color:           black solid;
+    border-width:           0 0 1 0;
+    background-color:       rgb(210, 210, 210);
+    font-family:            Arial;
+    font-size:              12px;
+}
+
+DIV.SUMMARY {
+    margin: 1em;
+    border: 1px black solid;
+    padding: .5em;
+}
+
+DIV.SUMMARYLIST {
+    margin-left: 1em;
+    margin-right: 1em;
+}
+
+DIV.INFORMTEXT {
+    text-align:  center;
+    font-weight: bold;
+    margin:      .5em;
+    padding:     .5em;
+}
+
+DIV.INFORMTEXTLIST {
+    text-align:  left;
+    font-weight: bold;
+    margin:      .5em;
+    padding:     .5em;
+}
+
+SPAN.INVALIDFILTERRULETARGET {
+    color:       red;
+    font-weight: bold;
+}
+
+DIV.INSTRUCTION {
+    text-align: left;
+    margin: 1em;
+}
+
+.SUMMARYQUANTITY {
+    font-style: italic;
+    font-weight: bold;
+}
+
+DIV.USER_MESSAGE {
+    text-align:  left;
+    margin: 1em;
+    border: 1px black solid;
+    padding: .5em;
+    width: 500;
+}
+
+DIV.PAGING_WIDGET { 
+    font-family:      Arial;
+    font-size:        12px;
+    background-color: #ffffff;
+    font-weight:      normal;
+    text-align:       right;
+    padding:          1px;
+    margin:           1px;
+}
+
+.headingMain {
+    FONT-WEIGHT: bold; 
+    FONT-SIZE:   10pt; 
+    COLOR:       #ff7d42; 
+    FONT-FAMILY: Arial, Helvetica;
+}
+
+.helpTable {
+    background-color: #ff6600;
+    color:            #000000;
+}
+
+

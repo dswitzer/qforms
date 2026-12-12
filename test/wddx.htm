@@ -1,0 +1,127 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Test Bed</title>
+	<style>
+	<!--
+		p, td, th, div, blockquote {
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 10pt
+		}
+		h3 {
+			font-family: Arial, Helvetica, sans-serif;
+			background-color: #FFFFFF;
+			border-bottom: thin solid #a3a3a3;
+			color: #000000;
+			font-size: 12pt;
+			text-align: left;
+		}
+		input,option,textarea {
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 8pt;
+		}
+	-->
+	</style>
+
+	<!--// load the qForm JavaScript API //-->
+	<script src="../lib/qforms.js"></script>
+	<script src="/cfide/scripts/wddx.js"></script>
+
+	<script language="JavaScript">
+	<!--//
+	// load the all libraries
+	qFormAPI.setLibraryPath("../lib/");
+	qFormAPI.include("*");
+
+	// initial all page objects & validation rules
+	function init(){
+		// this form contains the actual information
+		oInfoForm = new qForm("frmExample");
+		// this form is the hidden form you'll use to save the changes to
+		oSaveForm = new qForm("frmHidden");
+
+		// require the name, band & instruments fields
+		oInfoForm.required("name,band,instruments");
+	}
+
+	function saveChanges(){
+		// check to see if the form passes validation
+		var bValidData = oInfoForm.validate();
+
+		// if validation passed, then check for changes
+		if( bValidData ){
+			if( oInfoForm.hasChanged() ){
+				// get the change fields
+				var stChanges = oInfoForm.changedFields();
+
+				// create WDDX object
+				var oWddx = new WddxSerializer();
+				// serialize form changes from a JavaScript structure to a WDDX XML packet
+				var sWddxPacket = oWddx.serialize(stChanges);
+
+				// store WDDX packet into the hidden field
+				oSaveForm.wddxPacket.setValue(sWddxPacket);
+
+				// submit the changes to the server
+				oSaveForm.submit();
+
+				return true;
+
+			// if no changes, show an alert
+			} else {
+				alert("No changes have been made. No need to save.");
+				return false;
+			}
+		}
+
+		return false;
+	}
+	//-->
+	</script>
+</head>
+
+
+<body bgcolor="#ffffff" onLoad="init();">
+
+<!--// this is a hidden form which will contain the WDDX information //-->
+<form name="frmHidden" action="wddx_process.cfm" method="post">
+	<input type="hidden" name="wddxPacket" value="" />
+</form>
+
+<!--// this is your form. don't submit this form. //-->
+<form name="frmExample" action="" method="post" onsubmit="return false;">
+	<p>
+		<label>
+			Name:
+		</label>
+		<input type="text" name="name" value="John Myung" />
+	</p>
+
+	<p>
+		<label>
+			Band:
+		</label>
+		<input type="text" name="band" value="Dream Theater" />
+	</p>
+
+	<p>
+		<label>
+			Instruments:
+		</label>
+		<input type="checkbox" name="instruments" value="bass" checked="checked" /> Bass
+		<input type="checkbox" name="instruments" value="guitar" /> Guitar
+		<input type="checkbox" name="instruments" value="keyboards" /> Keyboards
+		<input type="checkbox" name="instruments" value="drums" /> Drums
+	</p>
+
+	<p>
+		<input type="button" value="Save Changes" onclick="saveChanges()" />
+		<input type="reset" value="Reset" />
+	</p>
+
+</form>
+
+
+</body>
+</html>

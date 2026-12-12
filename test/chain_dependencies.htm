@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Test Bed</title>
+	<style>
+	<!--
+		p,td,th,div,blockquote { font-family: Arial, Helvetica, sans-serif; font-size: 10pt}
+		h3 { font-family: Arial, Helvetica, sans-serif; background-color: #FFFFFF; border-bottom: thin solid #a3a3a3; color: #000000; font-size: 12pt; text-align: left;}
+		input,option,textarea { font-family: Arial, Helvetica, sans-serif; font-size: 8pt;}
+	-->
+	</style>
+
+<!--// load the qForm JavaScript API //-->
+<script src="../lib/qforms.js"></script>
+
+<script language="JavaScript">
+<!--//
+// set the path to the qForms directory
+qFormAPI.setLibraryPath("../lib/");
+// this loads all the default libraries
+qFormAPI.include("*");
+
+function init(){
+	//oForm = new qForm("frmExample");
+}
+//-->
+</script>
+</head>
+
+
+<body bgcolor="#ffffff" onload="init();">
+
+Anyway, any help would be greatly appreciated.
+
+<pre>
+Again, the requirements are:
+	-- if radio1 is true, then checkbox1 must be selected
+	-- if checkbox1 is selected, then selectBox1 and selectBox2 must be selected
+</pre>
+
+<form name="test">
+<select name="selectBox1">
+  <option value=""></option>
+  <option value="1">1</option>
+</select>
+<select name="selectBox2">
+  <option value=""></option>
+  <option value="1">1</option>
+</select>
+<input type="checkbox" name="checkbox1" value="true" />
+<input type="radio" name="radio1" value="true" />True
+<input type="radio" name="radio1" value="false" />False
+<input type="submit" />
+</form>
+<SCRIPT LANGUAGE="JavaScript">
+<!--//
+// Create a qForm object.
+oForm = new qForm("test");
+oForm.selectBox1.createDependencyTo("checkbox1", "this.getValue() == 'true'");
+oForm.selectBox2.createDependencyTo("checkbox1", "this.getValue() == 'true'");
+oForm.checkbox1.createDependencyTo("radio1", "this.getValue() == 'true'"); 
+//-->
+</SCRIPT>
+
+</body>
+</html>
