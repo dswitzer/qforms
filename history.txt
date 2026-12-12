@@ -20,6 +20,14 @@ API. Use the following key to determine the type of change:
 *                                                                       *
 *************************************************************************
 
+Build 144 (release date not recorded)
+---------------------------------------------------------------------------
+[-] Fixed browser compatibility issues when reading values from grouped
+    select elements.
+[-] Fixed compatibility with Chrome 34 and its HTML5 RadioNodeList
+    implementation, which exposes a value property for grouped radio
+    buttons.
+
 Build 142 (April 2, 2007)
 ---------------------------------------------------------------------------
 [*] Added code to _addValidator() function to fix issue with Safari. Safari
