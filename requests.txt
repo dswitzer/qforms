@@ -1,12 +1,25 @@
 These are features that have been either requested, or something I'd
 like to add in the future:
 
+[-] move the resetLast() and isNotNull() methods to the main lib
+
 [-] Add an argument to the setValue() method to allow a function to be
     triggered or one of the event handlers.
-
+[-] Add an "apply filter" property so that validation rules could 
+    update a field after a value has been entered. For example, when
+    validating a date, you could replace the current string w/the 
+    correct string.
 
 [-] Allow multiple fields name of all field types
 [-] Find a better way to do the autodetection and loading of the 
     different versions of the libraries.
 [-] Do more testing of the frames capabilities.
 
+[-] Allowing deleting of validation rules.
+[-] Bypassing validation.
+[-] CSS effect during onFocus (like highlighting the field when
+    focus is place in a field
+[-] Created dependencies with groups.
+
+[-] Add initDependencies() method to the validation() method--that way
+    we guarentee integrity.

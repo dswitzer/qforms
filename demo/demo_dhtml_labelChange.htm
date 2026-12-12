@@ -1,0 +1,216 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>qForms v2.0 - Highlighting Form Position Using Event Handlers</title>
+
+	<style type="text/css" media="screen">
+		p, td, th, div, blockquote, li {
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 10pt;
+		}
+
+		option, textarea {
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 10pt;
+			background-color: #ffffff;
+			width: 300px;
+		}
+
+		input.text {
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 10pt;
+			width: 300px;
+		}
+
+		form label {
+			display: block;
+			float: left;
+			width: 150px;
+			border: 1px solid #dddddd;
+			background-color: #eeeeee;
+			margin-right: 10px;
+			padding: 2px;
+			color: #666666;
+			font-weight: bold;
+			text-align: right;
+		}
+
+		form label.focus {
+			display: block;
+			float: left;
+			width: 150px;
+			border: 1px solid #cc6600;
+			background-color: #f5e0cc;
+			margin-right: 10px;
+			padding: 2px;
+			color: #333333;
+			font-weight: bold;
+			text-align: right;
+		}
+
+		form label.plain {
+			display: inline;
+			float: none;
+			width: none;
+			border: none;
+			background-color: #ffffff;
+			margin-right: none;
+			padding: none;
+			color: none;
+			font-weight: none;
+			text-align: none;
+		}
+
+		form .errorMsg {
+			width: 250px;
+			vertical-align: top;
+			color: #cc6600;
+			font-weight: bold;
+		}
+</style>
+
+	<!--// load the qForm JavaScript API //-->
+	<script type="text/javascript" src="../lib/qforms.js"></script>
+
+	<script type="text/javascript">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("../lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	qFormAPI.include("addons/dhtml");
+
+	// define CSS styles for form fields
+	qFormAPI.styles.field["backgroundColor"] = "#f5e0cc";
+
+	// define styles for label
+//	qFormAPI.styles.label["color"] = "#cc6600";
+	//-->
+	</script>
+
+	<script type="text/javascript">
+	<!--//
+	function init(){
+		oForm = new qForm("frmExample");
+		oForm.required("name,email,comments");
+
+		oForm.email.validateEmail();
+	}
+
+	// add a new event handler to the onfocus event
+	qFormAPI.addEventHandler(
+		"field", 
+		"onfocus", 
+		function (){
+			// check to see if DHTML setting is on and browser supports the code
+			if( !oQDHTML.isEnabled() ) return false;
+	
+			var l = oQDHTML.getElementById("lbl"+this.name);
+			l.className = "focus";
+			return true;
+		}
+	);
+
+	// add a new event handler to the onblur event
+	qFormAPI.addEventHandler(
+		"field", 
+		"onblur", 
+		function (){
+			// check to see if DHTML setting is on and browser supports the code
+			if( !oQDHTML.isEnabled() ) return false;
+	
+			var l = oQDHTML.getElementById("lbl"+this.name);
+			l.className = "";
+			return true;
+		}
+	);
+	//-->
+	</script>
+</head>
+
+
+<body bgcolor="#ffffff" onLoad="init();">
+
+<form action="test.htm" method="post" name="frmExample" id="frmExample" style="margin: 0px;">
+
+	<p>
+		<label for="name">
+			Name:
+		</label>
+		<input type="text" name="name" class="text" />
+		<!--// this is where errors will be displayed //-->
+		<span class="errorMsg" id="qfh_name"></span>
+	</p>
+
+	<p>
+		<label for="email">
+			E-mail:
+		</label>
+		<input type="text" name="email" class="text" />
+		<!--// this is where errors will be displayed //-->
+		<span class="errorMsg" id="qfh_email"></span>
+	</p>
+
+	<p>
+		<label for="comments">
+			Comments:
+		</label>
+		<textarea name="comments" rows="6" cols="51" class="text"></textarea>
+		<!--// this is where errors will be displayed //-->
+		<span class="errorMsg" id="qfh_comments"></span>
+	</p>
+
+	<p>
+		<label for="productsUsed">
+			Products used:
+		</label>
+		<label for="productsUsed_1" class="plain">
+			<input type="checkbox" name="productsUsed" id="productsUsed_1" value="CFMX" />
+			ColdFusion MX
+		</label>
+		<label for="productsUsed_2" class="plain">
+			<input type="checkbox" name="productsUsed" id="productsUsed_2" value="DWMX" />
+			DreamWeaver MX
+		</label>
+		<br />
+		<label for="productsUsed_3" class="plain">
+			<input type="checkbox" name="productsUsed" id="productsUsed_3" value="FMX" />
+			Flash MX
+		</label>
+		<!--// this is where errors will be displayed //-->
+		<span class="errorMsg" id="qfh_productsUsed"></span>
+	</p>
+
+	<p>
+		<input type="button" value="Validate" onclick="oForm.validate();" />
+		<input type="button" value="Reset" onclick="oForm.reset(true);" />
+	</p>
+
+</form>
+
+<div style="width: 500px;">
+	<p>
+		This form shows how you can keep your HTML simple, yet add lots of
+		RIA-type effects to your forms. In this example, the &lt;label&gt;
+		tags are used to highlight which field has focus. Notice since we're
+		using the &lt;label&gt; tag, you can also click on the label to
+		set the focus to it's cooresponding form field.
+	</p>
+
+	<p>
+		qForms does this by parsing the DOM looking for &lt;label&gt; tags
+		that have been assoiciated to a specific form field. qForms will
+		automatically assign an "id" attribute to form elements which
+		don't have the attribute natively assigned to it.
+	</p>
+
+	<p>
+		This form also uses the dhtml.js addon, which overrides the default
+		error handling mechanisms and will display errors using the DOM.
+	</p>
+</div>
+
+
+</body>
+</html>

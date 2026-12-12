@@ -1,0 +1,126 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>qForms v2.0 Demonstration</title>
+	<link rel="stylesheet" type="text/css" href="demo.css" />
+
+	<script language="JavaScript1.2">
+	// $doLoadValidationAPI = false;
+	// $language = "es";
+	</script>
+
+	<!--// load the qForm JavaScript API //-->
+	<script language="JavaScript1.2" src="../lib/qforms.js"></script>
+
+	<script language="JavaScript1.2">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("../lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	qFormAPI.include("addons/masks");
+	qFormAPI.include("addons/dhtml");
+
+	// define CSS styles for form fields
+	qFormAPI.styles.field["fontStyle"] = "italic";
+	qFormAPI.styles.field["fontWeight"] = "bold";
+	qFormAPI.styles.field["backgroundColor"] = "#eeeeee";
+
+	// define styles for label	
+	qFormAPI.styles.label["color"] = "#cc9900";
+	//-->
+	</script>
+
+	<script language="JavaScript1.2">
+	<!--//
+	function init(){
+		oForm = new qForm("frmExample");
+		oForm.ssn.description = "social security number";
+		oForm.phone.description = "phone number";
+		oForm.dob.description = "date of birth";
+
+		// oForm.forceValidation("ssn,phone,dob");
+		
+		// set validation rules
+		oForm.ssn.validateFormat("ssn");
+		oForm.phone.validateFormat("phone");
+		oForm.dob.validateDate("mm/dd/yyyy");
+		
+		// set the "social security number" field to dynamic mask
+		oForm.ssn.setMask("###-##-####");
+		// set the "phone number" field to dynamic mask
+		oForm.phone.setMask("(###) ###-####");
+		// set the "date of birth" field to dynamic mask
+		oForm.dob.setMask("mm/dd/yyyy", "date");
+		// set the "salary" field to dynamic mask
+		oForm.salary.setMask("$#,###.00", "number");
+	}
+	//-->
+	</script>
+</head>
+
+
+<body bgcolor="#ffffff" onLoad="init();">
+
+<form action="test.htm" method="post" name="frmExample" id="frmExample" style="margin: 0px;">
+	<fieldset dir="ltr">
+		<legend>Dynamic Masking Test</legend>
+
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_ssn" class="bullet"></div>
+			<label for="ssn">
+				Social Security Number (###-##-####):
+			</label>
+		</div>
+		<div class="field">
+			<input type="text" name="ssn" class="text" autocomplete="off" />
+		</div>
+		<div id="qfh_ssn" class="rowHint">&nbsp;</div>
+
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_phone" class="bullet"></div>
+			<label for="phone">
+				Phone:
+			</label>
+		</div>
+		<div class="field">
+			<input type="text" name="phone" class="text" autocomplete="off" />
+		</div>
+		<div id="qfh_phone" class="rowHint">&nbsp;</div>
+				
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_dob" class="bullet"></div>
+			<label for="dob">
+				Date of birth:
+			</label>
+		</div>
+		<div class="field">
+			<input type="text" name="dob" class="text" autocomplete="off" />
+		</div>
+		<div id="qfh_dob" class="rowHint">&nbsp;</div>
+
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_salary" class="bullet"></div>
+			<label for="salary">
+				Yearly Salary:
+			</label>
+		</div>
+		<div class="field">
+			<input type="text" name="salary" class="text" autocomplete="off" />
+		</div>
+		<div id="qfh_salary" class="rowHint">&nbsp;</div>
+	</fieldset>
+	<p>
+		<input type="button" value="Validate" onclick="oForm.validate();" />
+		<input type="button" value="Reset" onclick="oForm.reset(true);" />
+	</p>
+
+</form>
+
+</body>
+</html>

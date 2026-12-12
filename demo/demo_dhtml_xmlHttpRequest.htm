@@ -1,0 +1,290 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>qForms v2.0 - Real-time Server Validation Using xmlHttpRequest()</title>
+
+	<style type="text/css" media="screen">
+		p, td, th, div, blockquote, li {
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 10pt;
+		}
+
+		option, textarea {
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 10pt;
+			background-color: #ffffff;
+			width: 300px;
+		}
+
+		input.text {
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 10pt;
+			width: 300px;
+		}
+
+		form label {
+			display: block;
+			float: left;
+			width: 150px;
+			border: 1px solid #dddddd;
+			background-color: #eeeeee;
+			margin-right: 10px;
+			padding: 2px;
+			color: #666666;
+			font-weight: bold;
+			text-align: right;
+		}
+
+		form label.focus {
+			display: block;
+			float: left;
+			width: 150px;
+			border: 1px solid #cc6600;
+			background-color: #f5e0cc;
+			margin-right: 10px;
+			padding: 2px;
+			color: #333333;
+			font-weight: bold;
+			text-align: right;
+		}
+
+		form label.plain {
+			display: inline;
+			float: none;
+			width: none;
+			border: none;
+			background-color: #ffffff;
+			margin-right: none;
+			padding: none;
+			color: none;
+			font-weight: none;
+			text-align: none;
+		}
+
+		form .errorMsg {
+			width: 250px;
+			vertical-align: top;
+			color: #cc6600;
+			font-weight: bold;
+		}
+</style>
+
+	<!--// load the qForm JavaScript API //-->
+	<script type="text/javascript" src="../lib/qforms.js"></script>
+
+	<script type="text/javascript">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("../lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	qFormAPI.include("addons/dhtml");
+
+	// define CSS styles for form fields
+	qFormAPI.styles.field["backgroundColor"] = "#f5e0cc";
+	//-->
+	</script>
+
+	<script type="text/javascript">
+	<!--//
+	/*
+		AJAX-like code
+	*/
+	var sHttpRequestUrl = "demo_dhtml_xmlHttpRequest_server.cfm";
+
+	function getXMLHttpRequest() {
+		// reference to the xmlHttp object
+		var xmlHttpRequest;
+		// if IE, try to initialize an XML HTTP Request object
+		/*@cc_on
+		@if (@_jscript_version >= 5)
+			try {
+				xmlHttpRequest = new ActiveXObject("Msxml2.XMLHTTP");
+			} catch (exception1) {
+				try {
+					xmlHttpRequest = new ActiveXObject("Microsoft.XMLHTTP");
+				} catch (exception2) {
+					xmlHttpRequest = false;
+				}
+			}
+		@else
+			xmlHttpRequest = false;
+		@end @*/
+
+		// if a modern browser (like Gecko-based) get the XML HTTP Request object
+		if (!xmlHttpRequest && typeof XMLHttpRequest != 'undefined') {
+			try {
+				xmlHttpRequest = new XMLHttpRequest();
+			} catch (exception) {
+				xmlHttpRequest = false;
+			}
+		}
+		return xmlHttpRequest;
+	}
+
+	var AJAX = getXMLHttpRequest(); // Create the xml http object on the page load
+
+	// this prevents another request from occuring until the first request is finished
+	var bProcessRequest = true;
+	function ajaxValidateUsername() {
+		// trim the value of the username field
+		var sValue = oForm.username.getValue().trim();
+		if(bProcessRequest && AJAX && (sValue.length > 0) ){
+			// post the request to the server
+			AJAX.open("POST", sHttpRequestUrl, true);
+			// here's what to do when the request has changed state
+			AJAX.onreadystatechange = function (){
+				// only do something if the HTTP Request is completed
+				if( AJAX.readyState == 4 ) {
+					// check to make sure the request returned properly
+					if( AJAX.responseText.indexOf('invalid') == -1 ){
+						// get the server response
+						var sResponse = AJAX.responseText.trim();
+						// fix so code will work on CFMX Dev Edition
+						sResponse = sResponse.replace(new RegExp("<META NAME=\"ColdFusionMXEdition\"[^>]*>", "gi"), "");
+						if( sResponse == "true" ){
+							oForm.username.throwError("The username you have selected is already in use. Please try a different username.", true);
+						} else {
+							// if no errors have occurred, reset the field
+							oForm.username.applyCSS(false);
+						}
+						bProcessRequest = true;
+					}
+				}
+			};
+			// don't do anymore request until this one is finished
+			bProcessRequest = false;
+			// send the username value to the server
+			AJAX.send(sValue);
+		}
+	}
+
+	/*
+		qForms related code
+	*/
+	function init(){
+		oForm = new qForm("frmExample");
+		oForm.required("username,realname,email");
+		
+		oForm.username.addEvent("onblur", "ajaxValidateUsername();", false);
+
+		oForm.email.validateEmail();
+	}
+
+	// add a new event handler to the onfocus event
+	qFormAPI.addEventHandler(
+		"field", 
+		"onfocus", 
+		function (){
+			// check to see if DHTML setting is on and browser supports the code
+			if( !oQDHTML.isEnabled() ) return false;
+	
+			var l = oQDHTML.getElementById("lbl"+this.name);
+			l.className = "focus";
+			return true;
+		}
+	);
+
+	// add a new event handler to the onblur event
+	qFormAPI.addEventHandler(
+		"field", 
+		"onblur", 
+		function (){
+			// check to see if DHTML setting is on and browser supports the code
+			if( !oQDHTML.isEnabled() ) return false;
+	
+			var l = oQDHTML.getElementById("lbl"+this.name);
+			l.className = "";
+			return true;
+		}
+	);
+	//-->
+	</script>
+</head>
+
+
+<body bgcolor="#ffffff" onLoad="init();">
+
+<h1>
+	qForms v2.0 - Real-time Server Validation Using xmlHttpRequest()
+</h1>
+
+<p>
+	This demo shows off using realtime server validation using some
+	AJAX-like concepts in conjunction w/qForms new API methods.
+</p>
+
+<p>
+	If you try to use the "username" of "demo", "guest", "admin" or "dswitzer"
+	the application will throw an error. This happens because this test template
+	will send the results of the username field via a XMLHttpRequest post to
+	a template on the server. The server will then look to see if the value exist
+	in a list of user names and if it does will tell the calling template to throw
+	an error.
+</p>
+
+<form action="test.htm" method="post" name="frmExample" id="frmExample" style="margin: 0px;">
+
+	<p>
+		<label for="username">
+			Username:
+		</label>
+		<input type="text" name="username" class="text" />
+		<!--// this is where errors will be displayed //-->
+		<span class="errorMsg" id="qfh_username"></span>
+	</p>
+
+	<p>
+		<label for="realname">
+			Real Name:
+		</label>
+		<input type="text" name="realname" class="text" />
+		<!--// this is where errors will be displayed //-->
+		<span class="errorMsg" id="qfh_realname"></span>
+	</p>
+
+	<p>
+		<label for="email">
+			E-mail:
+		</label>
+		<input type="text" name="email" class="text" />
+		<!--// this is where errors will be displayed //-->
+		<span class="errorMsg" id="qfh_email"></span>
+	</p>
+	<p>
+		<input type="button" value="Validate" onclick="oForm.validate();" />
+		<input type="button" value="Reset" onclick="oForm.reset(true);" />
+	</p>
+
+</form>
+
+<h2>
+	ColdFusion Source Code
+</h2>
+
+<p>
+	This is the code that's being run on the server side.
+</p>
+<textarea name="source" rows="18" style="width: 500px;">&lt;cfsilent&gt;
+	&lt;!---//
+		this template will process your AJAX request
+	//---&gt;
+	
+	&lt;!---// here's a list of usernames already being used //---&gt;
+	&lt;cfset lstUsernames = "demo|guest|admin|dswitzer"&gt;
+	
+	&lt;!---// get the value of the field supplied //---&gt;
+	&lt;cfset sFieldValue = trim(GetHTTPRequestData().content)&gt;
+	
+	&lt;!---// if the username supplied is already in use, you should throw error //---&gt;
+	&lt;cfif listFindNoCase(lstUsernames, sFieldValue, "|") gt 0&gt;
+		&lt;cfset sError = true&gt;
+	&lt;cfelse&gt;
+		&lt;cfset sError = false&gt;
+	&lt;/cfif&gt;
+	
+&lt;/cfsilent&gt;&lt;cfoutput&gt;#sError#&lt;/cfoutput&gt;</textarea>
+
+</body>
+</html>

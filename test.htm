@@ -1,0 +1,422 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Test Bed</title>
+	<style>
+	<!--
+		p, td, th, div, blockquote, li {
+			font-family: Arial, Helvetica, sans-serif; 
+			font-size: 10pt;
+		}
+
+		h3 {
+			font-family: Arial, Helvetica, sans-serif; 
+			background-color: #ffffff; 
+			border-bottom: thin solid #a3a3a3; 
+			color: #000000; 
+			font-size: 12pt; 
+			text-align: left;
+		}
+		
+		label {
+			font-family: Arial, Helvetica, sans-serif; 
+			font-size: 10pt;
+			font-weight: bold;
+		}
+
+		input, option, textarea { 
+			font-family: Arial, Helvetica, sans-serif; 
+			font-size: 8pt;
+			background-color: #ffffff;
+		}
+		
+		fieldset {
+			margin-bottom: 15px;
+			font-family: Arial, Helvetica, sans-serif; 
+			font-size: 10pt;
+		}
+		
+		legend { 
+			font-family: Arial, Helvetica, sans-serif; 
+			font-size: 15pt; 
+			padding-right: 10px; 
+			padding-bottom: 10px;
+			color: #cccccc;
+		}
+	-->
+	</style>
+
+	<!--// load the qForm JavaScript API //-->
+	<script language="JavaScript1.2" src="./lib/qforms/api/functions.js"></script>
+
+	<script language="JavaScript1.2">
+	var oUrl = _getURLParams();
+	var sUrl = self.location.href;
+	if( sUrl.indexOf("?") > -1 ) sUrl = sUrl.substring(0, sUrl.indexOf("?"));
+
+	if( !!oUrl["lang"] ) __language = oUrl["lang"];
+	// $doLoadValidationAPI = false;
+	// $language = "jp";
+	</script>
+
+	<!--// load the qForm JavaScript API //-->
+	<script language="JavaScript1.2" src="./lib/qforms.js"></script>
+
+
+	<script language="JavaScript1.2">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("./lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	qFormAPI.include("groups");
+	qFormAPI.include("addons/dhtml");
+	qFormAPI.include("addons/ext.validation");
+
+	// qFormAPI.allowSubmitOnError = true;
+	qFormAPI.validateAll = true;
+	
+	qFormAPI.styles.field["fontStyle"] = "italic";
+	qFormAPI.styles.field["fontWeight"] = "bold";
+	//-->
+	</script>
+
+	<script language="JavaScript1.2">
+	<!--//
+	function init(){
+		stDefaultSettings = {
+			"lang": ((!!oUrl["lang"]) ? __language : "en"),
+			"output": ((oQDHTML.supported) ? "dhtml" : ""),
+			"showMsgHints": ((oQDHTML.showMsgHints) ? "true" : ""),
+			"showValidationMsg": ((oQDHTML.showValidationMsg) ? "true" : ""),
+			"color": "#999900"
+		}
+		oSettings = new qForm("frmSettings");
+		oSettings.setFields(stDefaultSettings, true);
+
+		oSettings.output.triggerEvent("onclick");
+		oSettings.color.triggerEvent("onchange");
+
+		oForm = new qForm("frmExample");
+//		oForm.Name.required = true;
+		oForm.Email.validateEmail();
+		oForm.Email.validate = true;
+
+		oForm.Phone1.setMaxLength(3, "Phone2");
+		oForm.Phone2.setMaxLength(3, "Phone3");
+		oForm.Phone3.setMaxLength(4);
+		
+		oPhone = new qGroup(oForm, "Phone1, Phone2, Phone3", "-");
+		oPhone.mirrorTo("oForm.PhoneMirror");
+
+		oForm2 = new qForm("frmExample2");
+		oForm2.Age.required = true;
+		oForm2.Age.validateInteger();
+		oForm2.Age.validate = true;
+
+		oForm3 = new qForm("frmExample3");
+		oForm3.State.required = true;
+		oForm3.State.validateState();
+
+		oForm.Name.mirrorTo("sName");
+
+		oForm.Name.createDependencyTo("requiredName", "true");
+		oForm.Email.createDependencyTo("Name");
+		oForm.initDependencies();
+
+		_sortOptions(oSettings.lang.obj, "asc", true);
+		_sortOptions(oSettings.color.obj, "asc", true);
+
+		//toggleSettings();
+
+	//	qFormAPI.lang["core.validation"]["200"] = "The {0} field needs to be filled in motherfucker!";
+	}
+
+	var sName = "";
+
+	function doResetAll(){
+		qFormAPI.reset();
+		oSettings.output.triggerEvent("onclick");
+		oSettings.color.triggerEvent("onchange");
+
+	}
+
+	function toggleDisplayOutput(){
+		oQDHTML.enabled = (oSettings.output.getValue() == "dhtml");
+		oQDHTML.disableHints(!(oSettings.showMsgHints.getValue() == "true"));
+		oQDHTML.disableValidationMsg(!(oSettings.showValidationMsg.getValue() == "true"));
+	}
+	
+	function toggleSettings(){
+		if( !document.getElementById && !document.all ) return false;
+		var o = (!!document.getElementById) ? document.getElementById("idSettingsGroup") : document.all["idSettingsGroup"];
+		o.style.display = (o.style.display == "none") ? "" : "none";
+	}
+	//-->
+	</script>
+</head>
+
+
+<body bgcolor="#ffffff" onLoad="init();">
+
+<form action="test.htm" method="post" name="frmSettings">
+	<fieldset dir="ltr">
+		<legend onclick="toggleSettings();" style="cursor: hand;">qForms Settings</legend>
+		<div id="idSettingsGroup">
+			<p style="margin-top: 0px;">
+				<b>
+					Select language:
+				</b>
+				<select name="lang" onChange="self.location = sUrl + '?lang=' + oSettings.lang.getValue()">
+					<option value="en">English</option>
+					<option value="de">German</option>
+					<option value="fr">French</option>
+					<option value="it">Italian</option>
+					<option value="es">Spanish</option>
+				</select>
+				<br />
+				(only affects qForm messages (the form will be in English;) requires reload)
+			</p>
+			<p>
+				<b>
+					qForm Error Color:
+				</b>
+				<select name="color" onChange="qFormAPI.styles.label.color = qFormAPI.styles.field.backgroundColor = oSettings.color.getValue(); oSettings.output.focus();">
+					<option value="#ff0000" style="background-color: #ff0000;">#ff0000 (default)</option>
+					<option value="#ffff00" style="background-color: #ffff00;">#ffff00</option>
+					<option value="#999900" style="background-color: #999900;">#999900</option>
+					<option value="#00ff00" style="background-color: #00ff00;">#00ff00</option>
+					<option value="#ffcc00" style="background-color: #ffcc00;">#ffcc00</option>
+					<option value="#6600cc" style="background-color: #6600cc;">#6600cc</option>
+				</select>
+			</p>
+			<p>
+				<label for="idOutput">
+					<input type="checkbox" name="output" value="dhtml" id="idOutput" onclick="toggleDisplayOutput()" />
+					DHTML style error messages
+				</label>
+				<br />
+				<label for="idShowValidationMsg">
+					<input type="checkbox" name="showValidationMsg" value="true" id="idShowValidationMsg" onclick="toggleDisplayOutput()" />
+					Show DHTML error message block
+				</label>
+				<br />
+				<label for="idShowMsgHints">
+					<input type="checkbox" name="showMsgHints" value="true" id="idShowMsgHints" onclick="toggleDisplayOutput()" />
+					Show message hints on error
+				</label>
+				<br />
+			</p>
+		</div>
+	</fieldset>
+</form>
+
+<hr size="1" />
+
+<div id="qfe_ErrorMessages"></div>
+
+<form action="test.htm" method="post" name="frmExample" id="frmExample" style="margin: 0px;">
+	<fieldset dir="ltr">
+		<legend>Contact Information</legend>
+		<table border="0" cellspacing="0" cellpadding="0">
+			<tr>
+				<td width="15" id="qfb_Name"></td>
+				<td>
+					<label for="Name">
+						Name:
+					</label>
+				</td>
+			</tr>
+			<tr>
+				<td></td>
+				<td>
+					<input type="text" name="Name" />
+					<label for="requiredName">
+						<input type="checkbox" name="requiredName" value="true" />
+						Required
+					</label>
+				</td>
+			</tr>
+			<tr>
+				<td>&nbsp;</td>
+				<td id="qfh_Name"></td>
+			</tr>
+			<tr>
+				<td width="15" id="qfb_Email"></td>
+				<td>
+					<label for="Email">
+						E-mail:
+					</label>
+				</td>
+			</tr>
+			<tr>
+				<td></td>
+				<td>
+					<input type="text" name="Email" />
+				</td>
+			</tr>
+			<tr>
+				<td>&nbsp;</td>
+				<td id="qfh_Email"></td>
+			</tr>
+			<tr>
+				<td width="15" id="qfb_Phone"></td>
+				<td>
+					<label for="Phone1">
+						Phone:
+					</label>
+				</td>
+			</tr>
+			<tr>
+				<td></td>
+				<td>
+					(<input type="text" name="Phone1" size="3" maxlength="3" style="border:0px; border-bottom: 1px solid #999999;" />)
+					<input type="text" name="Phone2" size="3" style="border:0px; border-bottom: 1px solid #999999;" />
+					-
+					<input type="text" name="Phone3" size="12" style="border:0px; border-bottom: 1px solid #999999;" />
+
+					(Mirrored "group" value:
+					<input type="text" name="PhoneMirror" readonly="true" size="20" />
+					)
+				</td>
+			</tr>
+			<tr>
+				<td>&nbsp;</td>
+				<td id="qfh_Phone"></td>
+			</tr>
+		</table>
+	</fieldset>
+</form>
+
+
+<fieldset dir="ltr">
+	<legend>Miscellaneous Information</legend>
+
+	<form action="test.htm" method="post" name="frmExample2" id="frmExample2" style="margin: 0px;">
+		<table border="0" cellspacing="0" cellpadding="0">
+			<tr>
+				<td width="15" id="qfb_Age"></td>
+				<td>
+					<label for="Age">
+						Age:
+					</label>
+				</td>
+			</tr>
+			<tr>
+				<td></td>
+				<td>
+					<input type="text" name="Age" />
+				</td>
+			</tr>
+			<tr>
+				<td>&nbsp;</td>
+				<td id="qfh_Age"></td>
+			</tr>
+		</table>
+	</form>
+	
+	<form action="test.htm" method="post" name="frmExample3" style="margin: 0px;">
+		<table border="0" cellspacing="0" cellpadding="0">
+			<tr>
+				<td width="15" id="qfb_State"></td>
+				<td>
+					<label for="State">
+						State:
+					</label>
+				</td>
+			</tr>
+			<tr>
+				<td></td>
+				<td>
+					<input type="text" name="State" />
+				</td>
+			</tr>
+			<tr>
+				<td>&nbsp;</td>
+				<td id="qfh_State"></td>
+			</tr>
+			<tr>
+				<td width="15" id="qfb_FavTeam"></td>
+				<td>
+					<label for="FavTeam">
+						Favorite Team:
+					</label>
+				</td>
+			</tr>
+			<tr>
+				<td></td>
+				<td>
+					<select name="FavTeam">
+						<optgroup label="AFC North">
+							<option value="PIT">Pittsburgh Steelers</option>
+							<option value="BAL">Baltimore Ravens</option>
+							<option value="CIN">Cincinatti Bengals</option>
+							<option value="CLE">Cleveland Browns</option>
+						</optgroup>
+						<optgroup label="AFC South">
+							<option value="TEN">Tennessee Titans</option>
+							<option value="IND">Indianapolis Colts</option>
+							<option value="JAC">Jacksonville Jaquars</option>
+							<option value="HOU">Houstan Texans</option>
+						</optgroup>
+						<optgroup label="AFC East">
+							<option value="NYJ">New York Jets</option>
+							<option value="NE">New England Patriots</option>
+							<option value="MIA">Miami Dolphins</option>
+							<option value="BUF">Buffalo Bills</option>
+						</optgroup>
+						<optgroup label="AFC West">
+							<option value="OAK">Oakland Raiders</option>
+							<option value="DEN">Denver Broncos</option>
+							<option value="SD">San Diego Chargers</option>
+							<option value="KC">Kansas City Chiefs</option>
+						</optgroup>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td>&nbsp;</td>
+				<td id="qfh_FavTeam"></td>
+			</tr>
+		</table>
+	</form>
+</fieldset>
+
+<form action="test.htm" method="post" name="frmExample4" style="margin: 0px;">
+	<p>
+		<input type="submit">
+		<br />
+
+		<input type="button" value="Validate oForm" onClick="oForm.validate();" />
+		<input type="button" value="Validate All" onClick="qFormAPI.validate();" />
+		<br />
+
+		<input type="button" value="Reset oForm" onClick="oForm.reset();" />
+		<input type="button" value="Reset All" onClick="doResetAll();" />
+		<br />
+
+		<input type="button" value="Dump" onClick="qFormAPI.dump();" />
+		<input type="button" value="isCreditCard()" onClick="alert(oForm.Name.isCreditCard());" />
+		<input type="button" value="sName" onClick="alert(sName);" />
+		<br />
+
+		<input type="button" value="Group: oPhone.getValue()" onClick="alert(oPhone.getValue());" />
+		<input type="button" value="Group: oPhone.setValue('614-555-1212')" onClick="oPhone.setValue('614-555-1212');" />
+
+	</p>
+
+</form>
+
+<h3>
+	Notes
+</h3>
+
+<ul type="disc" compact>
+	<li>
+		Opera v5 is not loading the language packs
+	</li>
+</ul>
+
+</body>
+</html>

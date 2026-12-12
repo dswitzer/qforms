@@ -1,0 +1,28 @@
+qFormAPI.lang["validation"] = {
+	"isNotNull": "You must specify a(n) {0}.",
+	"isEmail": "The {0} field contains an e-mail address in the incorrect format.",
+	"isPassword": "The {0} field must be between {1} and {2} characters long.",
+	"isSame": "The {0} and {1} values do not match.",
+	"isDifferent": "The {0} field and {1} field must be different.",
+	"isRange": "The {0} field does not contain a\nvalue between {1} and {2}.",
+	"isNumeric": "The value for {0} is not a numeric value. This field requires a numeric value.",
+	"isAlpha": "The value for {0} must contain only alpha characters.",
+	"isAlphaNumeric": "The value for {0} must contain only alpha-numeric characters.",
+	"isDate.1": "An invalid date was provided for {0} field.",
+	"isDate.2": "An invalid date mask was provided for {0} field.",
+	"isDate.3": "An invalid year was provided for the {0} field. The year \n   should be a {1} digit number.",
+	"isDate.4": "An invalid month was provided for {0} field.",
+	"isDate.5": "An invalid day was provided for the {0} field.",
+	"isCreditCard": "The credit card number entered in the {0} field is invalid.",
+	"isPhoneNumber": "The {0} field must include {1} digits.",
+	"isLength": "The {0} field must include {1} {2} characters.",
+	"isSSN": "The {0} field must include 9 digits.",
+	"isState": "The {0} field must contain a valid 2-digit state abbreviation.",
+	"isZipCode": "The {0} field must contain either 5 or 9 digits.",
+	"isFormat.1": "The {0} field must contain {1} digits and \nshould be in the format: {2}",
+	"isFormat.2": "The {0} field should be in the format: {1}",
+	"isFormat.3": "The {0} field requires at least {1} valid characters. Please \nmake sure to enter the value in the format: \n   {2}\n(where 'x' is a valid character.)",
+	"isLengthGT": "The {0} field must be less than or equal to {1} characters.",
+	"isLengthLT": "The {0} field must be greater than or equal to {1} characters."
+};
+

@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Test Bed</title>
+	<style>
+	<!--
+		p,td,th,div,blockquote { font-family: Arial, Helvetica, sans-serif; font-size: 10pt}
+		h3 { font-family: Arial, Helvetica, sans-serif; background-color: #FFFFFF; border-bottom: thin solid #a3a3a3; color: #000000; font-size: 12pt; text-align: left;}
+		input,option,textarea { font-family: Arial, Helvetica, sans-serif; font-size: 8pt;}
+	-->
+	</style>
+
+	<!--// load the qForm JavaScript API //-->
+	<script language="JavaScript1.2" src="./lib/qforms.js"></script>
+
+
+	<script language="JavaScript1.2">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("./lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	//-->
+	</script>
+
+	<script language="JavaScript1.2">
+	<!--//
+	function init(){
+		oForm = new qForm("frmExample");
+		oForm.Name.required = true;
+
+		oForm.Email.validateEmail();
+//		oForm.Email.validate = true;
+	}
+	//-->
+	</script>
+</head>
+
+
+<body bgcolor="#ffffff" onLoad="init();">
+
+<form action="test.htm" method="post" name="frmExample" id="frmExample">
+	<p>
+		<span id="qfbName" style="width: 10px;">&nbsp;</span>
+		<b>Name:</b><br />
+		<span style="width: 10px;">&nbsp;</span>
+		<input type="text" name="Name" /><br />
+		<span id="qfmName"></span>
+		<span id="qfbEmail" style="width: 10px;">&nbsp;</span>
+		<b>E-mail:</b><br />
+		<span style="width: 10px;">&nbsp;</span>
+		<input type="text" name="Email" /><br />
+		<span id="qfmEmail"></span>
+	</p>
+</form>
+
+
+<form action="test.htm" method="post" name="frmExample3">
+	<input type="submit">
+	<br />
+
+	<input type="button" value="Validate oForm" onClick="oForm.validate();" />
+	<input type="button" value="Validate All" onClick="qFormAPI.validate();" />
+	<br />
+
+	<input type="button" value="Reset oForm" onClick="oForm.reset();" />
+	<input type="button" value="Reset All" onClick="qFormAPI.reset();" />
+	<br />
+
+	<input type="button" value="Dump" onClick="qFormAPI.dump();" />
+	<input type="button" value="isCreditCard()" onClick="alert(oForm.Name.isCreditCard());" />
+
+</form>
+
+</body>
+</html>

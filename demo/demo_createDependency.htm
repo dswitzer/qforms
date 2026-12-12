@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>qForms v2.0 - Overriding the default Dependency mechanisms</title>
+	<link rel="stylesheet" type="text/css" href="demo.css" />
+
+	<!--// load the qForm JavaScript API //-->
+	<script language="JavaScript1.2" src="../lib/qforms.js"></script>
+
+	<script language="JavaScript1.2">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("../lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	//-->
+	</script>
+
+	<script language="JavaScript1.2">
+	<!--//
+	function init(){
+		oForm = new qForm("frmExample");
+		
+		oForm.bRequireName.description = "make field 1 required";
+		oForm.bMakeCheckbox1Required.description = "make checkbox 1 required";
+		
+		oForm.field1.createDependencyTo("bRequireName", null, "hello world!");
+		oForm.field2.createDependencyTo("bDisableEmail", "true");
+		oForm.field3.createDependencyTo("bChangePhoneStyle", "true");
+		oForm.bRequireName.createDependencyTo("bMakeCheckbox1Required", "true");
+		
+		
+		/*
+			use this syntax to define a dependency behavior
+			for a specific field
+		*/
+		oForm.field2.setDependency = function (b){
+			this.disabled(b);
+		}
+
+		oForm.field3.setDependency = function (b){
+			if( b ){
+				this.obj.style.backgroundColor = "#ffffcc";
+			} else {
+				this.obj.style.backgroundColor = "";
+			}
+		}
+
+		/*
+			use this syntax to change the default behavior of the dependencies
+			for all fields
+		*/
+		Field.prototype.setDependency = function (b){
+			alert("The " + this.description + " field is now " + (b?"required":"optional") + ".");
+			this.required = b;
+		}
+		
+		oForm.initDependencies();
+	}
+	//-->
+	</script>
+</head>
+
+
+<body bgcolor="#ffffff" onLoad="init();">
+
+<div style="width: 350px;">
+	<p>
+		This page shows off how you can now override the default mechanism
+		for dependencies. In v1, dependencies could only control whether
+		or not a field was required. The createDependencyTo() mechanism
+		can be very useful, but there are times when you want to do more
+		than just check to see if a field is required.
+	</p>
+	
+	<p>
+		In v2, you can now change the behavior of dependencies by overriding
+		the default setDependency() method. You can do this per field or
+		for the entire qForm library. In the examples below we use dependecies
+		not only to force fields to be required, but also to toggle fields
+		from being disabled and to change their styles.
+	</p>
+</div>
+
+<form action="test.htm" method="post" name="frmExample" id="frmExample" style="margin: 0px;">
+	<fieldset dir="ltr">
+		<legend>Contact Information</legend>
+		
+		<p>
+			<input type="checkbox" name="bRequireName" value="true" /> Require the field 1.
+			<br />
+			<input type="checkbox" name="bDisableEmail" value="true" /> Disable the field 2.
+			<br />
+			<input type="checkbox" name="bChangePhoneStyle" value="true" /> Change the style of the field 3.
+			<br />
+			<input type="checkbox" name="bMakeCheckbox1Required" value="true" /> Make "Require the field 1" checkbox required.
+		</p>
+
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_field1" class="bullet"></div>
+			<label for="field1">
+				Field 1:
+			</label>
+		</div>
+		<div class="field">
+			<input type="text" name="field1" class="text" autocomplete="off" />
+		</div>
+				
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_field2" class="bullet"></div>
+			<label for="field2">
+				Field 2:
+			</label>
+		</div>
+		<div class="field">
+			<input type="text" name="field2" class="text" autocomplete="off" />
+		</div>
+
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_field3" class="bullet"></div>
+			<label for="field3">
+				Field 3:
+			</label>
+		</div>
+		<div class="field">
+			<input type="text" name="field3" class="text" autocomplete="off" />
+		</div>
+	</fieldset>
+
+	<p>
+		<input type="button" value="Validate" onclick="oForm.validate();" />
+		<input type="button" value="Reset" onclick="oForm.reset(true);" />
+	</p>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>qForms v2.0 Demonstration</title>
+	<link rel="stylesheet" type="text/css" href="demo.css" />
+
+	<script language="JavaScript1.2">
+	// $doLoadValidationAPI = false;
+	// $language = "es";
+	</script>
+
+	<!--// load the qForm JavaScript API //-->
+	<script language="JavaScript1.2" src="../lib/qforms.js"></script>
+
+	<script language="JavaScript1.2">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("../lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	qFormAPI.include("groups");
+	qFormAPI.include("addons/dhtml");
+
+	// define CSS styles for form fields
+	qFormAPI.styles.field["fontStyle"] = "italic";
+	qFormAPI.styles.field["fontWeight"] = "bold";
+	qFormAPI.styles.field["backgroundColor"] = "#dddddd";
+
+	// define styles for label	
+	qFormAPI.styles.label["color"] = "#cc9900";
+/*
+*/
+	//-->
+	</script>
+
+	<script language="JavaScript1.2">
+	<!--//
+	function init(){
+		oForm = new qForm("frmExample");
+		oForm.required("name,email");
+		oForm.format.description = "newsletter format";
+		oForm.email.validateEmail();
+		
+		oForm.format.createDependencyTo("getNewsletter", "true");
+		oForm.initDependencies();
+
+		// the setMaxLength will push the cursor to the next form field automatically
+		oForm.phone1.setMaxLength(3, "phone2");
+		oForm.phone2.setMaxLength(3, "phone3");
+		oForm.phone3.setMaxLength(4);
+		
+		// link related fields to a qGroup
+		oPhone = new qGroup(oForm, "phone1, phone2, phone3", "-");
+		
+		// qForms v2 allows you to change *any* of the default text
+		// this line will change the default "required" text
+		// qFormAPI.lang["core.validation"]["200"] = "The {0} field needs to be filled in!";
+	}
+	//-->
+	</script>
+</head>
+
+
+<body bgcolor="#ffffff" onLoad="init();">
+
+<!--// error messages will be thrown to this layer //-->
+<div 
+	id="qfe_ErrorMessages" 
+	style="position: absolute; top: 25px; left: 390px; width: 350px; border: 1px solid #cccccc; padding: 10px; display: none;"></div>
+
+<form action="test.htm" method="post" name="frmExample" id="frmExample" style="margin: 0px;">
+	<fieldset dir="ltr">
+		<legend>Contact Information</legend>
+
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_name" class="bullet"></div>
+			<label for="name">
+				Name:
+			</label>
+		</div>
+		<div class="field">
+			<input type="text" name="name" class="text" autocomplete="off" />
+		</div>
+				
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_email" class="bullet"></div>
+			<label for="email">
+				E-mail:
+			</label>
+		</div>
+		<div class="field">
+			<input type="text" name="email" class="text" autocomplete="off" />
+		</div>
+
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_phone" class="bullet"></div>
+			<label for="phone1">
+				Phone:
+			</label>
+		</div>
+		<div class="field">
+			(<input type="text" name="phone1" size="3" maxlength="3" autocomplete="off" style="width: 24px; border:0px; border-bottom: 1px solid #999999;" />)
+			<input type="text" name="phone2" size="3" autocomplete="off" style="width: 24px; border:0px; border-bottom: 1px solid #999999;" />
+			-
+			<input type="text" name="phone3" size="12" autocomplete="off" style="width: 32px; border:0px; border-bottom: 1px solid #999999;" />
+		</div>
+
+		<!--// insert field //-->
+		<div class="field">
+			<input type="checkbox" name="getNewsletter" value="true" checked="checked" />
+			<label for="getNewsletter">
+				Please send me your newsletter.
+			</label>
+			<br /><br />
+		</div>
+
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_format" class="bullet"></div>
+			<label for="format">
+				Newsletter Format:
+			</label>
+		</div>
+		<div class="field">
+			<input type="radio" name="format" id="format_1" value="plaintext" />
+			<label for="format_1">
+				Plain Text
+			</label>
+			<br />
+			<input type="radio" name="format" id="format_2" value="html" />
+			<label for="format_2">
+				HTML
+			</label>
+			<br />
+			<input type="radio" name="format" id="format_3" value="" checked="checked" />
+			<label for="format_3">
+				None
+			</label>
+		</div>
+
+	</fieldset>
+	<p>
+		<input type="button" value="Validate" onclick="oForm.validate();" />
+		<input type="button" value="Reset" onclick="oForm.reset(true);" />
+		<br />
+		<input type="button" value="Group: oPhone.getValue()" onclick="alert(oPhone.getValue());" />
+		<input type="button" value="Group: oPhone.setValue('800-555-1212')" onclick="oPhone.setValue('800-555-1212');" />
+
+	</p>
+
+</form>
+
+</body>
+</html>

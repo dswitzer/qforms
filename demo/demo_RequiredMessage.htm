@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>qForms v2.0 Demonstration</title>
+	<link rel="stylesheet" type="text/css" href="demo.css" />
+
+	<!--// load the qForm JavaScript API //-->
+	<script language="JavaScript1.2" src="../lib/qforms.js"></script>
+
+	<script language="JavaScript1.2">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("../lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	//-->
+	</script>
+
+	<script language="JavaScript1.2">
+	<!--//
+	function init(){
+		oForm = new qForm("frmExample");
+		oForm.required("name,email");
+		
+		oForm.name.setRequiredMessage("Please supply a {0} field.");
+	}
+	//-->
+	</script>
+</head>
+
+
+<body bgcolor="#ffffff" onLoad="init();">
+
+<form action="test.htm" method="post" name="frmExample" id="frmExample" style="margin: 0px;">
+	<fieldset dir="ltr">
+		<legend>Contact Information</legend>
+
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_name" class="bullet"></div>
+			<label for="name">
+				Name:
+			</label>
+		</div>
+		<div class="field">
+			<input type="text" name="name" class="text" autocomplete="off" />
+		</div>
+				
+		<!--// insert field //-->
+		<div>
+			<div id="qfb_email" class="bullet"></div>
+			<label for="email">
+				E-mail:
+			</label>
+		</div>
+		<div class="field">
+			<input type="text" name="email" class="text" autocomplete="off" />
+		</div>
+
+	</fieldset>
+
+	<p>
+		<input type="button" value="Validate" onclick="oForm.validate();" />
+		<input type="button" value="Reset" onclick="oForm.reset(true);" />
+	</p>
+
+</form>
+
+</body>
+</html>

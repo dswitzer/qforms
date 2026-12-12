@@ -1,0 +1,34 @@
+<browsersTested>
+	<test date="2003-03-07" tester="Dan Switzer">
+		<platform name="Windows 95">
+			<browser name="IE v4.01" />
+		</platform>
+		<platform name="Windows 98">
+			<browser name="IE v5.0" />
+			<browser name="IE v5.5 SP2" />
+		</platform>
+		<platform name="Windows 2000">
+			<browser name="IE v6.0.2800.1106 SP1" />
+			<browser name="Netscape v4.08" />
+			<browser name="Netscape v6.21" />
+			<browser name="Netscape v7.0" />
+			<browser name="Mozilla v1.0" />
+		</platform>
+		<platform name="Windows XP">
+			<browser name="IE v6.0.2800.1106 SP1" />
+			<browser name="Netscape v7.02" />
+			<browser name="Opera v7.01" />
+		</platform>
+	</test>
+	<test date="2003-03-07" tester="Robert Occhialini">
+		<platform name="Mac OS X version 10.2.4 build 6132">
+			<browser name="Camino v0.6 (formerly Chimera)" />
+			<browser name="IE v5.2.2 (5010.1)" />
+			<browser name="Safari v1.0 Beta 62" />
+		</platform>
+	</test>
+</browsersTested>
+
+
+
+

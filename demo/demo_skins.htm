@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>qForms v2.0 - Skinning Example</title>
+
+	<style type="text/css" media="screen">
+		p, td, th, div, blockquote, li {
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 10pt;
+		}
+		
+		label {
+			cursor: hand;
+		}
+	</style>
+
+	<!--// load the qForm JavaScript API //-->
+	<script type="text/javascript" src="../lib/qforms.js"></script>
+
+	<script type="text/javascript">
+	<!--//
+	// set the path to the qForms directory
+	qFormAPI.setLibraryPath("../lib/");
+	// this loads all the default libraries
+	qFormAPI.include("*");
+	//-->
+	</script>
+
+	<!---// load the skins plug-in //--->
+	<script type="text/javascript" src="./demo_skins.js"></script>
+
+	<script type="text/javascript">
+	<!--//
+	function init(){
+		oForm = new qForm("frmExample");
+		oForm.setSkin("radio", "radio");
+		oForm.setSkin("checkbox", "checkbox");
+
+		oForm2 = new qForm("frmExample2");
+		oForm2.setSkin("radio", "checkbox");
+		oForm2.setSkin("checkbox", "radio");
+
+		oForm3 = new qForm("frmExample3");
+		oForm3.setSkin("radio", "star");
+		oForm3.setSkin("checkbox", "star");
+	}
+	
+	function preloadData(){
+		qFormAPI.setFields(
+			{
+				"radioExample": "CFMX",
+				"radioExample2": "DWMX",
+				"radioExample3": "FMX",
+				"checkboxExample": "FMX",
+				"checkboxExample2": "FMX,DWMX",
+				"checkboxExample3": "FMX,DWMX,CFMX"
+			}
+		);
+	}
+	//-->
+	</script>
+</head>
+
+
+<body bgcolor="#ffffff" onLoad="init();">
+
+<form action="test.htm" method="post" name="frmExample" style="width: 300px; float: left;">
+
+	<h2>
+		Radio
+	</h2>
+
+	<p>
+		<input type="radio" name="radioExample" id="radioExample_1" value="CFMX" />
+		<label for="radioExample_1">
+			ColdFusion MX
+		</label>
+		<br />
+		<input type="radio" name="radioExample" id="radioExample_2" value="DWMX" />
+		<label for="radioExample_2">
+			DreamWeaver MX
+		</label>
+		<br />
+		<input type="radio" name="radioExample" id="radioExample_3" value="FMX" />
+		<label for="radioExample_3">
+			Flash MX
+		</label>
+		<br />
+	</p>
+
+	<h2>
+		Checkboxes
+	</h2>
+
+	<p>
+		<input type="checkbox" name="checkboxExample" id="checkboxExample_1" value="CFMX" />
+		<label for="checkboxExample_1" class="plain">
+			ColdFusion MX
+		</label>
+		<br />
+		<input type="checkbox" name="checkboxExample" id="checkboxExample_2" value="DWMX" />
+		<label for="checkboxExample_2" class="plain">
+			DreamWeaver MX
+		</label>
+		<br />
+		<input type="checkbox" name="checkboxExample" id="checkboxExample_3" value="FMX" />
+		<label for="checkboxExample_3" class="plain">
+			Flash MX
+		</label>
+		<br />
+	</p>
+
+</form>
+
+<form action="test.htm" method="post" name="frmExample2" style="width: 300px; float: left;">
+
+	<h2>
+		With Checkbox Images
+	</h2>
+
+	<p>
+		<input type="radio" name="radioExample2" value="CFMX" />
+		ColdFusion MX
+		<br />
+		<input type="radio" name="radioExample2" value="DWMX" />
+		DreamWeaver MX
+		<br />
+		<input type="radio" name="radioExample2" value="FMX" />
+		Flash MX
+		<br />
+	</p>
+
+	<h2>
+		With Radio Images
+	</h2>
+
+	<p>
+		<input type="checkbox" name="checkboxExample2" value="CFMX" />
+		ColdFusion MX
+		<br />
+		<input type="checkbox" name="checkboxExample2" value="DWMX" />
+		DreamWeaver MX
+		<br />
+		<input type="checkbox" name="checkboxExample2" value="FMX" />
+		Flash MX
+		<br />
+	</p>
+
+</form>
+
+<form action="test.htm" method="post" name="frmExample3" style="width: 300px; float: left;">
+
+	<h2>
+		With Custom Images
+	</h2>
+
+	<p>
+		<input type="radio" name="radioExample3" value="CFMX" />
+		ColdFusion MX
+		<br />
+		<input type="radio" name="radioExample3" value="DWMX" />
+		DreamWeaver MX
+		<br />
+		<input type="radio" name="radioExample3" value="FMX" />
+		Flash MX
+		<br />
+	</p>
+
+	<h2>
+		With Custom Images
+	</h2>
+
+	<p>
+		<input type="checkbox" name="checkboxExample3" value="CFMX" />
+		ColdFusion MX
+		<br />
+		<input type="checkbox" name="checkboxExample3" value="DWMX" />
+		DreamWeaver MX
+		<br />
+		<input type="checkbox" name="checkboxExample3" value="FMX" />
+		Flash MX
+		<br />
+	</p>
+
+</form>
+
+<p style="display: block; width: 600px;">
+	<input type="button" value="Dump" onclick="qFormAPI.dump();" />
+	<input type="button" value="Reset" onclick="qFormAPI.reset();" />
+	<input type="button" value="Load Cached Form" onclick="preloadData();">
+	<input type="button" value="Clear Form" onclick="qFormAPI.reset(true);">
+</p>
+
+</body>
+</html>

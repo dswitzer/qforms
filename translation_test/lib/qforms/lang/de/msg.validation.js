@@ -1,0 +1,28 @@
+qFormAPI.lang["validation"] = {
+	"isNotNull": "Folgende Angaben sind zwingend: ««{0}»».",
+	"isEmail": "Das Feld «{0}» enthält eine ungültige E-Mail Adresse.",
+	"isPassword": "Die Angabe im Feld «{0}» muss zwischen {1} und {2} Zeichen lang sein.",
+	"isSame": "Angaben im Feld «{0}» und «{1}» stimmen nicht überein.",
+	"isDifferent": "Angaben im Feld «{0}» und «{1}» müssen unterschiedlich sein.",
+	"isRange": "Die Angabe im Feld «{0}» muss einen Wert \nzwischen {1} und {2} enthalten.",
+	"isNumeric": "Die Angabe im Feld «{0}» ist keine Zahl; dieses Feld erwartet eine numerische Eingabe.",
+	"isAlpha": "Die Angabe im Feld «{0}» darf nur Buchstaben enthalten.",
+	"isAlphaNumeric": "Die Angabe im Feld «{0}» darf nur Buchstaben und Zahlen enthalten.",
+	"isDate.1": "Ein ungültiges Datum wurde eingegeben im Feld «{0}».",
+	"isDate.2": "Ein ungültig formatiertes Datum wurde eingegeben im Feld «{0}».",
+	"isDate.3": "Ein ungültiges Jahr wurde eingegeben im Feld «{0}». Die Jahresangabe \n   sollte eine {1}-stellige Zahl sein.",
+	"isDate.4": "Ein ungültiger Monat wurde eingegeben im Feld «{0}».",
+	"isDate.5": "Ein ungültiger Tag wurde eingegeben im Feld «{0}».",
+	"isCreditCard": "Ein ungültige Kreditkarten-Numer wurde eingegeben im Feld «{0}».",
+	"isPhoneNumber": "Das Feld «{0}» verlangt {1} Zahlen.",
+	"isLength": "Das Feld «{0}» verlangt {1} {2} Zeichen.",
+	"isSSN": "Das Feld «{0}» verlangt neun Zahlen.",
+	"isState": "Das Feld «{0}» verlangt eine gültige, zweistellige Staaten-Abkürzung.",
+	"isZipCode": "Das Feld «{0}» verlangt fünf oder neun Zahlen.",
+	"isFormat.1": "Das Feld «{0}» verlangt {1} Zahlen \nim folgenden Format: {2}",
+	"isFormat.2": "Das Feld «{0}» verlangt eine Eingabe folgenden Format: {1}",
+	"isFormat.3": "Das Feld «{0}» verlangt eine Eingabe von mindestens {1} Zeichen. \nBitte geben Sie diese im folgenden Format ein (wobei 'x' ein Buchstabe ist): \n   {2}\n",
+	"isLengthGT": "Das Feld «{0}» verlangt eine Eingabe von maximal {1} Zeichen.",
+	"isLengthLT": "Das Feld «{0}» verlangt eine Eingabe von minimal {1} Zeichen."
+};
+
